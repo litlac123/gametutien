@@ -1,0 +1,9 @@
+{
+  "name": "huyen-thoai-san-quai",
+  "version": "1.0.0",
+  "description": "Game Action-RPG cay cuoc voi kien truc ES Modules va du lieu can bang JSON",
+  "type": "module",
+  "scripts": {
+    "start": "python -m http.server 8765"
+  }
+}

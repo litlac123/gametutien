@@ -1,0 +1,51 @@
+{
+  "special_icons": {
+    "gold": "res://assets/items/gold_ingot.png",
+    "spirit_stone": "res://assets/items/spirit_stone.png",
+    "mystery_chest": "res://assets/items/mystery_chest.png"
+  },
+  "items": {
+    "hp_potion_s": {
+      "id": "hp_potion_s", "name": "Hồi Huyết Đan", "category": "consumable", "icon": "🧪",
+      "sprite": "res://assets/items/hp_potion_s.png",
+      "color": "#ff5a6e", "stackable": true, "heal_hp_pct": 0.42, "buy_price": 25, "sell_price": 8,
+      "desc": "Đan dược trị thương, phục hồi tức thì 42% Sinh lực tối đa."
+    },
+    "mp_potion_s": {
+      "id": "mp_potion_s", "name": "Tụ Khí Đan", "category": "consumable", "icon": "💧",
+      "sprite": "res://assets/items/mp_potion_s.png",
+      "color": "#4da6ff", "stackable": true, "heal_mp_pct": 0.50, "buy_price": 22, "sell_price": 7,
+      "desc": "Đan dược bổ sung linh lực, phục hồi tức thì 50% Nội lực tối đa."
+    },
+    "enh_stone": {
+      "id": "enh_stone", "name": "Đá Cường Hóa", "category": "material", "icon": "🔷",
+      "sprite": "res://assets/items/enh_stone.png",
+      "color": "#6ad8ff", "stackable": true, "buy_price": 65, "sell_price": 20,
+      "desc": "Khoáng thạch chứa linh lực dùng để tôi luyện cường hóa trang bị tại Lò Rèn."
+    },
+    "spirit_herb": {
+      "id": "spirit_herb", "name": "Thanh Linh Thảo", "category": "material", "icon": "🌿",
+      "sprite": "res://assets/items/spirit_herb.png",
+      "color": "#7affc8", "stackable": true, "buy_price": 45, "sell_price": 15,
+      "desc": "Thảo dược mọc nơi linh khí dồi dào, dùng cho nhiệm vụ và luyện đan."
+    },
+    "wolf_fang": {
+      "id": "wolf_fang", "name": "Nanh Sói Yêu", "category": "quest", "icon": "🦷",
+      "sprite": "res://assets/items/wolf_fang.png",
+      "color": "#e8e2d5", "stackable": true, "buy_price": 30, "sell_price": 10,
+      "desc": "Chiến lợi phẩm từ Sói Yêu ngoài Tân Thủ Thôn."
+    },
+    "black_iron": {
+      "id": "black_iron", "name": "Huyền Thiết Khoáng", "category": "material", "icon": "⛏️",
+      "sprite": "res://assets/items/black_iron.png",
+      "color": "#9aa8bd", "stackable": true, "buy_price": 90, "sell_price": 30,
+      "desc": "Quặng sắt quý khai thác từ Sơn Cốc – Hang Động Linh Thạch."
+    },
+    "ancient_relic_shard": {
+      "id": "ancient_relic_shard", "name": "Mảnh Cổ Ngọc Huyền Giới", "category": "quest", "icon": "💠",
+      "sprite": "res://assets/items/ancient_relic_shard.png",
+      "color": "#3df5e8", "stackable": true, "buy_price": 500, "sell_price": 150,
+      "desc": "Mảnh vỡ cổ vật phát ra đạo vận thượng cổ, chìa khóa của cốt truyện chính."
+    }
+  }
+}

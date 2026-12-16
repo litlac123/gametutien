@@ -1,0 +1,39 @@
+; Engine configuration file.
+; Generated for Godot Engine 4.4 — HUYỀN GIỚI – TU TIÊN KÝ (gamecuatam)
+
+config_version=5
+
+[application]
+
+config/name="Huyền Giới – Tu Tiên Ký"
+config/description="RPG 2D Isometric Cày Cuốc Kiếm Hiệp – Tu Tiên (Click-to-Move)"
+run/main_scene="res://scenes/main/Main.tscn"
+config/features=PackedStringArray("4.4", "Forward Plus")
+config/icon="res://icon.png"
+
+[autoload]
+
+EventBus="*res://scripts/core/EventBus.gd"
+DataManager="*res://scripts/core/DataManager.gd"
+AudioManager="*res://scripts/core/AudioManager.gd"
+PlayerManager="*res://scripts/player/PlayerManager.gd"
+InventoryManager="*res://scripts/inventory/InventoryManager.gd"
+EquipmentManager="*res://scripts/equipment/EquipmentManager.gd"
+CombatManager="*res://scripts/combat/CombatManager.gd"
+DropManager="*res://scripts/inventory/DropManager.gd"
+QuestManager="*res://scripts/quests/QuestManager.gd"
+SaveManager="*res://scripts/save_system/SaveManager.gd"
+GameManager="*res://scripts/core/GameManager.gd"
+
+[display]
+
+window/size/viewport_width=1440
+window/size/viewport_height=860
+window/size/resizable=true
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=1
+anti_aliasing/quality/msaa_2d=1

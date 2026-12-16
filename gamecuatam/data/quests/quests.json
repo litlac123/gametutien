@@ -1,0 +1,94 @@
+{
+  "quests": [
+    {
+      "id": "q1_newbie_hunt",
+      "type": "Chính Tuyến · Chương 1",
+      "name": "Luyện Tiễn Ngoại Thành",
+      "giver_npc": "innkeeper",
+      "desc": "Ra ngoài 4 cổng Đông – Tây – Nam – Bắc của Tân Thủ Thôn tiêu diệt 8 thú hoang để rèn luyện cung thuật.",
+      "objective_type": "kill_any_in_map",
+      "target_map": "tan_thu_thon",
+      "goal": 8,
+      "unlock_level": 1,
+      "next_quest": "q2_wolf_threat",
+      "rewards": { "exp": 160, "gold": 240, "spirit_stones": 15, "item_id": "hp_potion_s", "item_count": 3 }
+    },
+    {
+      "id": "q2_wolf_threat",
+      "type": "Chính Tuyến · Chương 1",
+      "name": "Trừ Khử Sói Yêu",
+      "giver_npc": "elder",
+      "desc": "Bầy Sói Yêu đang rình rập quanh thôn. Hãy tiêu diệt 5 con Sói Yêu Hoang Dã để bảo vệ dân làng.",
+      "objective_type": "kill_monster",
+      "target_id": "wolf",
+      "goal": 5,
+      "unlock_level": 2,
+      "next_quest": "q3_boss_firefox",
+      "rewards": { "exp": 340, "gold": 420, "spirit_stones": 25, "equip_rarity": 2 }
+    },
+    {
+      "id": "q3_boss_firefox",
+      "type": "Chính Tuyến · Chương 2",
+      "name": "Dấu Ấn Cổ Ngọc: Hạ Hỏa Hồ",
+      "giver_npc": "elder",
+      "desc": "Tiến lên cực Bắc ngoài Cổng Bắc Tân Thủ Thôn, đánh bại Hỏa Hồ Cửu Vĩ để thu hồi Mảnh Cổ Ngọc đầu tiên!",
+      "objective_type": "kill_boss",
+      "target_id": "fire_fox",
+      "goal": 1,
+      "unlock_level": 5,
+      "next_quest": "q4_bamboo_herbs",
+      "rewards": { "exp": 950, "gold": 850, "spirit_stones": 60, "equip_rarity": 3 }
+    },
+    {
+      "id": "q4_bamboo_herbs",
+      "type": "Chính Tuyến · Chương 3",
+      "name": "Linh Thảo Rừng Trúc",
+      "giver_npc": "healer",
+      "desc": "Dịch chuyển tới Rừng Trúc Linh Khí, đánh bại Thanh Xà & Nhện Độc để thu thập 4 cây Thanh Linh Thảo.",
+      "objective_type": "collect_item",
+      "target_id": "spirit_herb",
+      "goal": 4,
+      "unlock_level": 6,
+      "next_quest": "q5_boss_treant",
+      "rewards": { "exp": 1400, "gold": 1100, "spirit_stones": 85, "item_id": "enh_stone", "item_count": 4 }
+    },
+    {
+      "id": "q5_boss_treant",
+      "type": "Chính Tuyến · Chương 3",
+      "name": "Chinh Phạt Cổ Thụ Yêu Vương",
+      "giver_npc": "master",
+      "desc": "Đánh bại Cổ Thụ Yêu Vương đang trấn giữ Rừng Trúc Linh Khí để mở đường tiến sâu vào Sơn Cốc.",
+      "objective_type": "kill_boss",
+      "target_id": "ancient_treant",
+      "goal": 1,
+      "unlock_level": 12,
+      "next_quest": "q6_boss_frostdemon",
+      "rewards": { "exp": 2800, "gold": 2200, "spirit_stones": 150, "equip_rarity": 4 }
+    },
+    {
+      "id": "q6_boss_frostdemon",
+      "type": "Chính Tuyến · Chương 4",
+      "name": "Bí Mật Hang Động Linh Thạch",
+      "giver_npc": "elder",
+      "desc": "Tiến vào Sơn Cốc – Hang Động Linh Thạch, đánh bại Băng Giao Ma Tướng để giải phong ấn Cổ Ngọc Huyền Giới!",
+      "objective_type": "kill_boss",
+      "target_id": "frost_demon",
+      "goal": 1,
+      "unlock_level": 16,
+      "next_quest": "",
+      "rewards": { "exp": 6000, "gold": 5000, "spirit_stones": 350, "equip_rarity": 5 }
+    },
+    {
+      "id": "q_daily_hunt",
+      "type": "Hằng Ngày · Lặp Lại",
+      "name": "Tuần Tra Tiễu Trừ Yêu Thú",
+      "giver_npc": "innkeeper",
+      "desc": "Tiêu diệt 12 quái vật bất kỳ tại các vùng săn bắn để nhận thưởng Vàng, EXP và Đá Cường Hóa.",
+      "objective_type": "kill_any",
+      "goal": 12,
+      "repeatable": true,
+      "unlock_level": 1,
+      "rewards": { "exp": 320, "gold": 380, "spirit_stones": 20, "item_id": "enh_stone", "item_count": 2 }
+    }
+  ]
+}

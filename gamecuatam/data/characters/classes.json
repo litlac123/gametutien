@@ -1,0 +1,107 @@
+{
+  "max_level_mvp": 30,
+  "exp_curve": {
+    "base": 80,
+    "factor": 55,
+    "exponent": 1.65,
+    "stat_points_per_level": 4,
+    "skill_points_per_level": 1
+  },
+  "starting_resources": {
+    "gold": 200,
+    "spirit_stones": 30,
+    "sect_contribution": 0
+  },
+  "classes": {
+    "archer": {
+      "id": "archer",
+      "name": "Cung Thủ",
+      "title": "Nữ Cung Thủ Thanh Ngọc",
+      "playable_mvp": true,
+      "desc": "Thân pháp phiêu dật, bách phát bách trúng. Tốc độ bắn và tỷ lệ chí mạng vượt trội, sở hữu kỹ năng mưa tên diện rộng.",
+      "portrait": "res://assets/characters/player/archer_portrait.jpg",
+      "sprites": {
+        "idle": "res://assets/characters/player/archer_idle.png",
+        "back_idle": "res://assets/characters/player/archer_back_idle.png",
+        "run_sheet": "res://assets/characters/player/archer_run_sheet.png",
+        "back_run_sheet": "res://assets/characters/player/archer_back_run_sheet.png",
+        "run_frames": 8,
+        "attack": "res://assets/characters/player/archer_attack.png",
+        "shoot_sheet": "res://assets/characters/player/archer_shoot_sheet.png",
+        "shoot_frames": 4,
+        "frame_w": 192,
+        "frame_h": 224,
+        "draw_height": 90.0,
+        "muzzle_x": 24.0,
+        "muzzle_y": -52.0
+      },
+      "base_stats": {
+        "hp": 180,
+        "mp": 100,
+        "atk": 18,
+        "def": 6,
+        "crit": 14.0,
+        "crit_dmg": 165.0,
+        "aspd": 1.45,
+        "move_speed": 225.0,
+        "accuracy": 95.0,
+        "evasion": 10.0,
+        "attack_range": 380.0
+      },
+      "growth_per_level": {
+        "hp": 22,
+        "mp": 8,
+        "atk": 3.4,
+        "def": 1.2,
+        "accuracy": 0.4,
+        "evasion": 0.25
+      },
+      "skills": ["pierce_arrow", "multi_arrow", "heaven_arrow_rain", "shadow_dash"]
+    },
+    "swordsman": {
+      "id": "swordsman",
+      "name": "Kiếm Khách",
+      "title": "Thanh Vân Kiếm Hiệp",
+      "playable_mvp": false,
+      "desc": "Kiếm pháp cận chiến linh hoạt, liên hoàn trảm áp sát nhanh và sát thương ổn định (Mở khóa ở bản mở rộng).",
+      "portrait": "res://assets/characters/player/warrior_portrait.jpg",
+      "base_stats": {
+        "hp": 220, "mp": 90, "atk": 17, "def": 9,
+        "crit": 10.0, "crit_dmg": 155.0, "aspd": 1.35, "move_speed": 215.0,
+        "accuracy": 93.0, "evasion": 8.0, "attack_range": 85.0
+      },
+      "growth_per_level": { "hp": 26, "mp": 6, "atk": 3.2, "def": 1.6, "accuracy": 0.3, "evasion": 0.2 },
+      "skills": []
+    },
+    "mage": {
+      "id": "mage",
+      "name": "Pháp Sư",
+      "title": "Huyền Nguyên Đạo Pháp",
+      "playable_mvp": false,
+      "desc": "Điều khiển linh khí ngũ hành, sát thương nguyên tố diện rộng và khống chế mạnh (Mở khóa ở bản mở rộng).",
+      "portrait": "res://assets/characters/player/mage_portrait.jpg",
+      "base_stats": {
+        "hp": 150, "mp": 180, "atk": 21, "def": 5,
+        "crit": 8.0, "crit_dmg": 160.0, "aspd": 1.05, "move_speed": 200.0,
+        "accuracy": 96.0, "evasion": 6.0, "attack_range": 360.0
+      },
+      "growth_per_level": { "hp": 16, "mp": 14, "atk": 3.8, "def": 0.9, "accuracy": 0.4, "evasion": 0.15 },
+      "skills": []
+    },
+    "warrior": {
+      "id": "warrior",
+      "name": "Chiến Binh",
+      "title": "Thiết Huyết Thần Thương",
+      "playable_mvp": false,
+      "desc": "Sinh lực và phòng ngự tối cao, sử dụng trường thương càn quét và phản kích (Mở khóa ở bản mở rộng).",
+      "portrait": "res://assets/characters/player/warrior_portrait.jpg",
+      "base_stats": {
+        "hp": 265, "mp": 75, "atk": 15, "def": 13,
+        "crit": 6.0, "crit_dmg": 150.0, "aspd": 1.15, "move_speed": 195.0,
+        "accuracy": 90.0, "evasion": 5.0, "attack_range": 95.0
+      },
+      "growth_per_level": { "hp": 32, "mp": 5, "atk": 2.9, "def": 2.2, "accuracy": 0.3, "evasion": 0.1 },
+      "skills": []
+    }
+  }
+}

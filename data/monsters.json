@@ -1,0 +1,129 @@
+{
+  "world": {
+    "size": 3400,
+    "bossKillsRequired": 60,
+    "maxNormalMonsters": 34,
+    "spawnInterval": 0.7,
+    "floorLvStep": 4,
+    "floorXpBonus": 0.1,
+    "bossLvOffset": 5
+  },
+  "scaling": {
+    "hpFormula": { "base": 28, "linear": 11, "quad": 1.15 },
+    "atkFormula": { "base": 5, "linear": 1.9, "quad": 0.055 },
+    "defPerLv": 1.2,
+    "xpFormula": { "base": 6, "perLv": 2.6, "overlevelGrace": 4, "overlevelPenalty": 0.12, "minPenaltyMult": 0.15 },
+    "goldFormula": { "base": 3, "perLv": 1.6, "eliteMult": 3.5, "bossMult": 30 },
+    "elite": {
+      "chance": 0.05,
+      "hpMult": 3.4,
+      "atkMult": 1.5,
+      "xpMult": 3.0,
+      "sizeMult": 1.3,
+      "speedMult": 1.1,
+      "dropChance": 0.6
+    },
+    "drops": {
+      "normalItemChance": 0.09,
+      "potionChance": 0.025,
+      "goldChance": 0.62,
+      "bossItemCount": 4,
+      "bossMinRarity": 2
+    }
+  },
+  "monsters": {
+    "rabbit":     { "name": "Thỏ Rừng",          "shape": "beast",    "sprite": "monsters/rabbit",   "drawH": 44, "c": ["#c89b6e", "#7a5838"], "hp": 0.55, "atk": 0.4, "speed": 110, "size": 17, "xp": 0.8 },
+    "chicken":    { "name": "Gà Rừng",           "shape": "beast",    "sprite": "monsters/chicken",  "drawH": 48, "c": ["#e06a2b", "#2a6b48"], "hp": 0.65, "atk": 0.5, "speed": 95,  "size": 18, "xp": 0.9 },
+    "hedgehog":   { "name": "Nhím Gai",          "shape": "beast",    "sprite": "monsters/hedgehog", "drawH": 44, "c": ["#7a624a", "#d8c9b0"], "hp": 0.85, "atk": 0.65,"speed": 75,  "size": 19, "xp": 1.0 },
+    "boar":       { "name": "Heo Rừng",          "shape": "beast",    "sprite": "monsters/boar",     "drawH": 56, "c": ["#6b4832", "#3a2518"], "hp": 1.15, "atk": 0.8, "speed": 105, "size": 22, "xp": 1.2 },
+    "deer":       { "name": "Hươu Sao",          "shape": "beast",    "sprite": "monsters/deer",     "drawH": 72, "c": ["#d49a56", "#8a5a2b"], "hp": 1.0,  "atk": 0.7, "speed": 120, "size": 23, "xp": 1.35 },
+
+    "slime":      { "name": "Slime Xanh",        "shape": "slime",    "c": ["#5be37a", "#24914a"], "hp": 0.8, "atk": 0.7, "speed": 75,  "size": 20, "xp": 1.0 },
+    "mushroom":   { "name": "Nấm Độc",           "shape": "mushroom", "c": ["#e8473f", "#f5e6c8"], "hp": 1.0, "atk": 0.9, "speed": 60,  "size": 21, "xp": 1.1, "ranged": { "color": "#b4ff5a", "speed": 260 } },
+    "wolf":       { "name": "Sói Hoang",         "shape": "beast",    "c": ["#9aa0ad", "#5a5e68"], "hp": 1.1, "atk": 1.1, "speed": 140, "size": 23, "xp": 1.2 },
+    "kingslime":  { "name": "Vua Slime",         "shape": "slime",    "c": ["#7cf09a", "#1f8040"], "hp": 32,  "atk": 2.4, "speed": 70,  "size": 64, "xp": 30,  "boss": true, "crown": true },
+
+    "goblin":     { "name": "Yêu Tinh Goblin",   "shape": "humanoid", "c": ["#7bc24f", "#6b4a2b"], "hp": 1.0, "atk": 1.1, "speed": 115, "size": 19, "xp": 1.1, "ears": true, "weapon": "dagger" },
+    "spider":     { "name": "Nhện Độc",          "shape": "spider",   "c": ["#3a2f4a", "#b54cff"], "hp": 0.9, "atk": 1.0, "speed": 125, "size": 22, "xp": 1.1, "ranged": { "color": "#a6ff4d", "speed": 280 } },
+    "treant":     { "name": "Người Cây",         "shape": "treant",   "c": ["#6b4a2b", "#3f8f3a"], "hp": 2.2, "atk": 1.4, "speed": 50,  "size": 30, "xp": 1.8 },
+    "ancient":    { "name": "Cổ Thụ Ma Vương",   "shape": "treant",   "c": ["#4a3320", "#2f7a3a"], "hp": 36,  "atk": 2.6, "speed": 55,  "size": 72, "xp": 32,  "boss": true, "ranged": { "color": "#7dff6a", "speed": 300 } },
+
+    "scorpion":   { "name": "Bọ Cạp Lửa",        "shape": "spider",   "c": ["#b5562a", "#ffcf5a"], "hp": 1.1, "atk": 1.2, "speed": 110, "size": 22, "xp": 1.2, "tail": true },
+    "mummy":      { "name": "Xác Ướp",           "shape": "humanoid", "c": ["#d8cfae", "#8a7f5e"], "hp": 1.4, "atk": 1.1, "speed": 70,  "size": 20, "xp": 1.3, "wraps": true },
+    "sandworm":   { "name": "Sâu Cát Khổng Lồ",  "shape": "worm",     "c": ["#c98a4b", "#7a4a22"], "hp": 1.8, "atk": 1.3, "speed": 90,  "size": 26, "xp": 1.6, "ranged": { "color": "#ffd27a", "speed": 240 } },
+    "pharaoh":    { "name": "Pharaoh Bất Tử",    "shape": "humanoid", "c": ["#2a3f8a", "#ffcc33"], "hp": 40,  "atk": 2.8, "speed": 70,  "size": 60, "xp": 35,  "boss": true, "crown": true, "ranged": { "color": "#ffd84a", "speed": 320 } },
+
+    "imp":        { "name": "Tiểu Quỷ Lửa",      "shape": "humanoid", "c": ["#e2442f", "#4a1010"], "hp": 0.9, "atk": 1.2, "speed": 135, "size": 18, "xp": 1.2, "horns": true, "wings": true, "ranged": { "color": "#ff7a2a", "speed": 300 } },
+    "lavagolem":  { "name": "Golem Dung Nham",   "shape": "golem",    "c": ["#3a2a28", "#ff6a1a"], "hp": 2.6, "atk": 1.6, "speed": 55,  "size": 32, "xp": 2.0 },
+    "hellhound":  { "name": "Chó Ngục Hỏa",      "shape": "beast",    "c": ["#5a1a14", "#ff5a1a"], "hp": 1.2, "atk": 1.3, "speed": 155, "size": 24, "xp": 1.4, "fire": true },
+    "firedragon": { "name": "Hỏa Long Diêm Ngục","shape": "dragon",   "c": ["#c0281a", "#ffb02a"], "hp": 46,  "atk": 3.0, "speed": 80,  "size": 74, "xp": 40,  "boss": true, "ranged": { "color": "#ff6a1a", "speed": 340 } },
+
+    "wraith":     { "name": "Oan Hồn Băng",      "shape": "ghost",    "c": ["#a9e4ff", "#3a7aaa"], "hp": 1.0, "atk": 1.3, "speed": 105, "size": 21, "xp": 1.3, "ranged": { "color": "#9ff0ff", "speed": 300 } },
+    "yeti":       { "name": "Người Tuyết Yeti",  "shape": "golem",    "c": ["#eef6ff", "#7aa8d8"], "hp": 2.6, "atk": 1.6, "speed": 75,  "size": 31, "xp": 2.0, "furry": true },
+    "frostknight":{ "name": "Hiệp Sĩ Băng",      "shape": "humanoid", "c": ["#5a8ad8", "#cfefff"], "hp": 1.7, "atk": 1.4, "speed": 90,  "size": 22, "xp": 1.6, "helm": true, "weapon": "sword" },
+    "icequeen":   { "name": "Nữ Hoàng Băng Giá", "shape": "ghost",    "c": ["#d6f6ff", "#3a8ad8"], "hp": 50,  "atk": 3.1, "speed": 75,  "size": 62, "xp": 44,  "boss": true, "crown": true, "ranged": { "color": "#aef4ff", "speed": 340 } },
+
+    "voideye":    { "name": "Ma Nhãn Hư Không",  "shape": "eye",      "c": ["#2a1a4a", "#d64aff"], "hp": 1.1, "atk": 1.4, "speed": 95,  "size": 22, "xp": 1.4, "ranged": { "color": "#e05aff", "speed": 320 } },
+    "demon":      { "name": "Ác Ma",             "shape": "humanoid", "c": ["#4a1a6a", "#ff3a6a"], "hp": 1.8, "atk": 1.6, "speed": 115, "size": 23, "xp": 1.7, "horns": true, "wings": true, "weapon": "sword" },
+    "reaper":     { "name": "Tử Thần Bóng Tối",  "shape": "ghost",    "c": ["#1a1428", "#8a5aff"], "hp": 1.6, "atk": 1.8, "speed": 110, "size": 24, "xp": 1.8, "scythe": true },
+    "voidlord":   { "name": "Ma Vương Hư Không", "shape": "eye",      "c": ["#1a0a2a", "#ff2a8a"], "hp": 60,  "atk": 3.4, "speed": 70,  "size": 78, "xp": 55,  "boss": true, "ranged": { "color": "#ff3aa0", "speed": 360 } }
+  },
+  "zones": [
+    {
+      "name": "Làng Kiếm Hiệp", "lv": 1, "theme": "village", "safe": true, "safeRadius": 660,
+      "monsters": ["rabbit", "chicken", "hedgehog", "boar", "deer"], "boss": null,
+      "ground": ["#7da657", "#6f994a", "#8bb364", "#5d853c"],
+      "deco": ["peach_tree", "pine_tree"],
+      "ambient": "petal", "dark": 0
+    },
+    {
+      "name": "Đồng Cỏ Xanh", "lv": 1, "theme": "grass",
+      "monsters": ["slime", "mushroom", "wolf"], "boss": "kingslime",
+      "ground": ["#5aa042", "#4c8f37", "#69b04c", "#3f7d2e"],
+      "deco": ["tree", "tree", "bush", "flower", "rock", "flower"],
+      "ambient": "leaf", "dark": 0
+    },
+    {
+      "name": "Rừng U Minh", "lv": 8, "theme": "forest",
+      "monsters": ["goblin", "spider", "treant"], "boss": "ancient",
+      "ground": ["#2d4a2b", "#24401f", "#375a33", "#1b3318"],
+      "deco": ["pine", "pine", "deadtree", "shroom", "rock", "bush"],
+      "ambient": "firefly", "dark": 0.35
+    },
+    {
+      "name": "Hang Động Linh Thạch", "lv": 12, "theme": "cave", "dungeon": true,
+      "monsters": ["spider", "lavagolem", "voideye"], "boss": "voidlord",
+      "ground": ["#252734", "#1d1f2b", "#2f3242", "#161822"],
+      "deco": ["crystal", "stalagmite", "pillar"],
+      "ambient": "void", "dark": 0.42
+    },
+    {
+      "name": "Sa Mạc Cát Đỏ", "lv": 16, "theme": "desert",
+      "monsters": ["scorpion", "mummy", "sandworm"], "boss": "pharaoh",
+      "ground": ["#dca55c", "#d09650", "#e6b46e", "#c4884a"],
+      "deco": ["cactus", "cactus", "bones", "rock", "pillar"],
+      "ambient": "sand", "dark": 0
+    },
+    {
+      "name": "Núi Lửa Hỏa Ngục", "lv": 25, "theme": "volcano",
+      "monsters": ["imp", "lavagolem", "hellhound"], "boss": "firedragon",
+      "ground": ["#3a2421", "#2e1b19", "#46302b", "#24140f"],
+      "deco": ["lava", "obsidian", "obsidian", "deadtree", "bones"],
+      "ambient": "ember", "dark": 0.4
+    },
+    {
+      "name": "Băng Nguyên Vĩnh Cửu", "lv": 35, "theme": "ice",
+      "monsters": ["wraith", "yeti", "frostknight"], "boss": "icequeen",
+      "ground": ["#dce9f3", "#cddcea", "#e9f3fa", "#bdd0e2"],
+      "deco": ["crystal", "snowpine", "snowpine", "rock", "crystal"],
+      "ambient": "snow", "dark": 0.1
+    },
+    {
+      "name": "Vực Thẳm Hư Không", "lv": 45, "theme": "void",
+      "monsters": ["voideye", "demon", "reaper"], "boss": "voidlord",
+      "ground": ["#1d1631", "#161027", "#261d3f", "#100b1c"],
+      "deco": ["voidcrystal", "ruin", "obsidian", "voidcrystal"],
+      "ambient": "void", "dark": 0.6
+    }
+  ]
+}

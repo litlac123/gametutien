@@ -1,0 +1,121 @@
+{
+  "inventoryMax": 40,
+  "rarities": [
+    { "name": "Thường",      "color": "#c9ccd3", "mult": 1.0,  "affix": 0, "w": 560 },
+    { "name": "Tốt",         "color": "#5ee26a", "mult": 1.25, "affix": 1, "w": 260 },
+    { "name": "Hiếm",        "color": "#4aa8ff", "mult": 1.6,  "affix": 2, "w": 120 },
+    { "name": "Sử Thi",      "color": "#c061ff", "mult": 2.1,  "affix": 3, "w": 42 },
+    { "name": "Huyền Thoại", "color": "#ffae2b", "mult": 2.8,  "affix": 4, "w": 12 },
+    { "name": "Thần Thoại",  "color": "#ff3d6e", "mult": 3.8,  "affix": 5, "w": 2.5 }
+  ],
+  "slotOrder": ["weapon", "helmet", "armor", "boots", "ring", "amulet"],
+  "slots": {
+    "weapon": {
+      "name": "Vũ khí", "icon": "⚔️", "dropWeight": 2,
+      "mainStats": {
+        "atk": { "base": 6, "perLv": 3.0, "scaleRarity": true }
+      }
+    },
+    "helmet": {
+      "name": "Mũ", "icon": "🪖", "dropWeight": 1,
+      "mainStats": {
+        "def": { "base": 2, "perLv": 0.8, "scaleRarity": true },
+        "hp":  { "base": 10, "perLv": 4.0, "scaleRarity": true }
+      }
+    },
+    "armor": {
+      "name": "Giáp", "icon": "🛡️", "dropWeight": 2,
+      "mainStats": {
+        "def": { "base": 4, "perLv": 1.5, "scaleRarity": true },
+        "hp":  { "base": 20, "perLv": 8.0, "scaleRarity": true }
+      }
+    },
+    "boots": {
+      "name": "Giày", "icon": "👢", "dropWeight": 1,
+      "mainStats": {
+        "def":   { "base": 1, "perLv": 0.5, "scaleRarity": true },
+        "speed": { "base": 4, "perRarity": 1.5, "scaleRarity": false }
+      }
+    },
+    "ring": {
+      "name": "Nhẫn", "icon": "💍", "dropWeight": 1,
+      "mainStats": {
+        "atk":  { "base": 1, "perLv": 0.6, "scaleRarity": true },
+        "crit": { "base": 2, "perRarity": 0.8, "scaleRarity": false }
+      }
+    },
+    "amulet": {
+      "name": "Dây chuyền", "icon": "📿", "dropWeight": 1,
+      "mainStats": {
+        "hp":       { "base": 10, "perLv": 5.0, "scaleRarity": true },
+        "mp":       { "base": 8,  "perLv": 2.0, "scaleRarity": true },
+        "skillDmg": { "base": 3,  "perRarity": 2.0, "scaleRarity": false }
+      }
+    }
+  },
+  "tierLevelStep": 7,
+  "tierNames": ["Gỗ Sồi", "Sắt Thô", "Thép Tôi", "Bạch Ngân", "Hắc Thiết", "Long Văn", "Tinh Không", "Thần Ma"],
+  "tierColors": ["#a0703a", "#8d939c", "#c3ccd6", "#eef3f8", "#454b58", "#e6b43c", "#5ab4ff", "#ff4a6a"],
+  "baseNames": {
+    "weapon": { "warrior": "Kiếm", "mage": "Trượng", "archer": "Cung" },
+    "helmet": "Mũ",
+    "armor": "Giáp",
+    "boots": "Giày",
+    "ring": "Nhẫn",
+    "amulet": "Bùa Hộ Mệnh"
+  },
+  "epicPrefixes": ["Cuồng Nộ", "Bão Tố", "Ánh Trăng", "Hắc Ám", "Thánh Quang", "Băng Hỏa", "U Linh", "Hoàng Kim"],
+  "legendSuffixes": ["Phá Thiên", "Diệt Thần", "Long Hồn", "Huyết Nguyệt", "Tinh Hà", "Bất Diệt", "Cửu U", "Thái Cổ", "Lôi Đình", "Phượng Hoàng", "Hỗn Độn", "Vô Cực"],
+  "affixes": {
+    "atk":       { "name": "Tấn công",       "unit": "",  "decimals": 0, "baseMin": 2.0, "baseMax": 4.0, "lvMin": 0.6,  "lvMax": 1.0, "powerWeight": 3.0 },
+    "hp":        { "name": "Máu",            "unit": "",  "decimals": 0, "baseMin": 10,  "baseMax": 20,  "lvMin": 4.0,  "lvMax": 7.0, "powerWeight": 0.35 },
+    "mp":        { "name": "Mana",           "unit": "",  "decimals": 0, "baseMin": 5,   "baseMax": 10,  "lvMin": 1.5,  "lvMax": 2.5, "powerWeight": 0.15 },
+    "def":       { "name": "Phòng thủ",      "unit": "",  "decimals": 0, "baseMin": 1.0, "baseMax": 3.0, "lvMin": 0.4,  "lvMax": 0.7, "powerWeight": 2.2 },
+    "crit":      { "name": "Tỉ lệ chí mạng", "unit": "%", "decimals": 1, "baseMin": 1.5, "baseMax": 5.0, "lvMin": 0,    "lvMax": 0,   "powerWeight": 6.0 },
+    "critDmg":   { "name": "ST chí mạng",    "unit": "%", "decimals": 0, "baseMin": 8,   "baseMax": 30,  "lvMin": 0,    "lvMax": 0,   "powerWeight": 1.6 },
+    "aspd":      { "name": "Tốc độ đánh",    "unit": "%", "decimals": 0, "baseMin": 3,   "baseMax": 12,  "lvMin": 0,    "lvMax": 0,   "powerWeight": 3.0 },
+    "speed":     { "name": "Tốc chạy",       "unit": "%", "decimals": 0, "baseMin": 3,   "baseMax": 9,   "lvMin": 0,    "lvMax": 0,   "powerWeight": 2.0 },
+    "lifesteal": { "name": "Hút máu",        "unit": "%", "decimals": 1, "baseMin": 0.8, "baseMax": 3.5, "lvMin": 0,    "lvMax": 0,   "powerWeight": 8.0 },
+    "cdr":       { "name": "Giảm hồi chiêu", "unit": "%", "decimals": 0, "baseMin": 2,   "baseMax": 7,   "lvMin": 0,    "lvMax": 0,   "powerWeight": 5.0 },
+    "skillDmg":  { "name": "ST kỹ năng",     "unit": "%", "decimals": 0, "baseMin": 4,   "baseMax": 15,  "lvMin": 0,    "lvMax": 0,   "powerWeight": 3.0 },
+    "goldFind":  { "name": "Tìm vàng",       "unit": "%", "decimals": 0, "baseMin": 6,   "baseMax": 25,  "lvMin": 0,    "lvMax": 0,   "powerWeight": 0.8 },
+    "magicFind": { "name": "Tìm đồ hiếm",    "unit": "%", "decimals": 0, "baseMin": 5,   "baseMax": 20,  "lvMin": 0,    "lvMax": 0,   "powerWeight": 1.0 },
+    "hpRegen":   { "name": "Hồi máu/giây",   "unit": "",  "decimals": 1, "baseMin": 1.0, "baseMax": 2.0, "lvMin": 0.15, "lvMax": 0.3, "powerWeight": 1.5 }
+  },
+  "enhancement": {
+    "bonusPerLevel": 0.1,
+    "costBase": 40,
+    "costPerIlvl": 9,
+    "costExp": 1.55,
+    "rarityCostMult": 0.3,
+    "baseChance": 1.0,
+    "chanceDropPerLv": 0.065,
+    "minChance": 0.2
+  },
+  "economy": {
+    "sellBase": 6,
+    "sellPerIlvl": 2.2,
+    "sellRarityExp": 1.7,
+    "sellEnhMult": 0.25,
+    "buyPriceMult": 5,
+    "potions": {
+      "hpHealPct": 0.4,
+      "mpHealPct": 0.5,
+      "cooldown": 0.8,
+      "hpBasePrice": 15,
+      "hpLvPrice": 5,
+      "mpBasePrice": 12,
+      "mpLvPrice": 4
+    },
+    "shop": {
+      "refreshMinutes": 5,
+      "slotCount": 8,
+      "refreshBasePrice": 50,
+      "refreshLvPrice": 15,
+      "chestBasePrice": 200,
+      "chestLvPrice": 60,
+      "chestMagicFindBonus": 40,
+      "chestRarityBonus": 2.05
+    }
+  }
+}

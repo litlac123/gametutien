@@ -1,0 +1,74 @@
+{
+  "realms": [
+    {
+      "id": "luyen_khi",
+      "name": "Luyện Khí",
+      "sub_stages": 9,
+      "min_level": 1,
+      "stone_cost_base": 15,
+      "stone_cost_step": 10,
+      "base_chance": 0.92,
+      "pity_bonus": 0.12,
+      "bonus_per_stage": { "hp": 35, "mp": 15, "atk": 4, "def": 2 }
+    },
+    {
+      "id": "truc_co",
+      "name": "Trúc Cơ",
+      "sub_stages": 9,
+      "min_level": 10,
+      "stone_cost_base": 120,
+      "stone_cost_step": 35,
+      "base_chance": 0.72,
+      "pity_bonus": 0.12,
+      "bonus_per_stage": { "hp": 85, "mp": 35, "atk": 11, "def": 5, "crit": 0.6 }
+    },
+    {
+      "id": "kim_dan",
+      "name": "Kim Đan",
+      "sub_stages": 9,
+      "min_level": 18,
+      "stone_cost_base": 320,
+      "stone_cost_step": 80,
+      "base_chance": 0.58,
+      "pity_bonus": 0.12,
+      "bonus_per_stage": { "hp": 180, "mp": 70, "atk": 24, "def": 11, "crit": 0.9, "crit_dmg": 4.0 }
+    },
+    {
+      "id": "nguyen_anh",
+      "name": "Nguyên Anh",
+      "sub_stages": 9,
+      "min_level": 25,
+      "stone_cost_base": 750,
+      "stone_cost_step": 180,
+      "base_chance": 0.45,
+      "pity_bonus": 0.12,
+      "bonus_per_stage": { "hp": 360, "mp": 130, "atk": 48, "def": 22, "crit": 1.2, "evasion": 0.8 }
+    },
+    {
+      "id": "hoa_than",
+      "name": "Hóa Thần",
+      "sub_stages": 9,
+      "min_level": 30,
+      "stone_cost_base": 1600,
+      "stone_cost_step": 400,
+      "base_chance": 0.35,
+      "pity_bonus": 0.10,
+      "bonus_per_stage": { "hp": 720, "mp": 240, "atk": 95, "def": 45, "crit": 1.5, "crit_dmg": 8.0 }
+    }
+  ],
+  "meridians": [
+    { "id": "nham_mach", "name": "Nhâm Mạch (Sinh Lực)", "stat": "hp", "per_level": 45, "max_level": 20, "stone_cost_base": 10 },
+    { "id": "doc_mach",  "name": "Đốc Mạch (Công Kích)", "stat": "atk", "per_level": 5, "max_level": 20, "stone_cost_base": 12 },
+    { "id": "xung_mach", "name": "Xung Mạch (Phòng Thủ)", "stat": "def", "per_level": 3, "max_level": 20, "stone_cost_base": 10 },
+    { "id": "doi_mach",  "name": "Đới Mạch (Chí Mạng)", "stat": "crit", "per_level": 0.8, "max_level": 15, "stone_cost_base": 16 },
+    { "id": "am_duy",    "name": "Âm Duy (Tốc Đánh %)", "stat": "aspd_pct", "per_level": 2.5, "max_level": 15, "stone_cost_base": 16 },
+    { "id": "duong_duy", "name": "Dương Duy (Né Tránh)", "stat": "evasion", "per_level": 1.0, "max_level": 15, "stone_cost_base": 15 }
+  ],
+  "mental_arts": [
+    { "id": "tp_cong", "name": "Phá Quân Tâm Pháp", "desc": "Tăng mạnh Công kích theo cấp tâm pháp.", "stat": "atk_pct", "per_level": 4.0, "max_level": 10, "gold_cost_base": 180 },
+    { "id": "tp_thu",  "name": "Kim Cang Tâm Pháp", "desc": "Tăng Phòng thủ và Sinh lực bền bỉ.", "stat": "def_pct", "per_level": 5.0, "max_level": 10, "gold_cost_base": 160 },
+    { "id": "tp_crit", "name": "Truy Hồn Tiễn Quyết", "desc": "Tăng Sát thương Chí mạng cho cung thuật.", "stat": "crit_dmg", "per_level": 8.0, "max_level": 10, "gold_cost_base": 220 },
+    { "id": "tp_hoi",  "name": "Trường Sinh Quyết", "desc": "Hồi phục Sinh lực & Nội lực liên tục mỗi giây.", "stat": "regen", "per_level": 4.0, "max_level": 10, "gold_cost_base": 150 },
+    { "id": "tp_toc",  "name": "Ngự Phong Thân Pháp", "desc": "Tăng tốc độ di chuyển và Né tránh.", "stat": "move_speed", "per_level": 7.0, "max_level": 10, "gold_cost_base": 170 }
+  ]
+}

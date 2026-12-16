@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Huyền Thoại Săn Quái — Action RPG Cày Cuốc</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Canvas Thế Giới Game -->
+  <canvas id="game"></canvas>
+  <div id="ult-flash"></div>
+
+  <!-- MÀN HÌNH CHÍNH & TẠO NHÂN VẬT -->
+  <section id="title-screen">
+    <canvas id="title-particles"></canvas>
+    <div class="title-content">
+      <div class="game-logo">
+        <span class="logo-tag">✦ Fantasy Action RPG ✦</span>
+        <h1>Huyền Thoại Săn Quái</h1>
+        <p class="logo-sub">Săn Trùm · Sưu tầm Thần Khí · Cường hoá Trang bị · Chinh phục 6 Đại Lục</p>
+      </div>
+
+      <!-- Chọn Ô Lưu Nhân Vật -->
+      <div id="slots-view" class="title-panel">
+        <div class="panel-heading">⚔ CHỌN ANH HÙNG XUẤT CHIẾN ⚔</div>
+        <div id="slots-container"></div>
+      </div>
+
+      <!-- Tạo Nhân Vật Mới -->
+      <div id="create-view" class="title-panel hidden">
+        <div class="panel-heading">✦ KHỞI TẠO ANH HÙNG MỚI ✦</div>
+        <div class="create-grid">
+          <div id="cls-cards"></div>
+          <div id="cls-detail" class="cls-detail-box"></div>
+        </div>
+        <div class="create-footer">
+          <button class="btn-dark-sm" onclick="UI.backToSlots()">◀ Quay Lại</button>
+          <div class="name-input-group">
+            <input id="hero-name-input" type="text" maxlength="18" placeholder="Nhập tên anh hùng...">
+            <button class="btn-dark-sm" title="Tên ngẫu nhiên" onclick="UI.randomName()">🎲</button>
+          </div>
+          <button class="btn-gold" onclick="UI.confirmCreate()">⚔ Bước Vào Thế Giới</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HUD TRONG TRẬN -->
+  <div id="hud" class="hidden">
+    <!-- Trái trên: Khung nhân vật -->
+    <div class="hud-hero">
+      <div class="hero-card interactive">
+        <div class="avatar-frame" id="hud-avatar-wrap" title="Nhân vật & Trang bị (C)" onclick="UI.open('char')">
+          <img id="hud-avatar" src="assets/warrior.jpg" alt="Hero">
+          <span class="lv-orb" id="hud-lv">1</span>
+        </div>
+        <div class="hero-bars">
+          <div class="hero-top-line">
+            <span id="hud-name">Anh Hùng</span>
+            <span id="hud-cls">Chiến Binh</span>
+          </div>
+          <div class="hero-wealth-line">
+            <span id="hud-power">⚜ 100</span>
+            <span id="hud-gold">💰 120</span>
+          </div>
+          <div class="bar-track" title="Máu (HP)">
+            <div class="bar-fill hp-fill" id="hud-hp-fill" style="width:100%"></div>
+            <div class="bar-txt" id="hud-hp-txt">170 / 170</div>
+          </div>
+          <div class="bar-track" title="Năng lượng (Mana)">
+            <div class="bar-fill mp-fill" id="hud-mp-fill" style="width:100%"></div>
+            <div class="bar-txt" id="hud-mp-txt">60 / 60</div>
+          </div>
+        </div>
+      </div>
+      <div id="hud-buffs"></div>
+    </div>
+
+    <!-- Giữa trên: Thanh Máu Boss / Tiến độ gọi Boss -->
+    <div class="hud-top-center">
+      <div id="boss-hud" class="hidden">
+        <div id="boss-name">☠ Vua Slime · Cấp 6</div>
+        <div class="boss-bar-track">
+          <div id="boss-hp-trail" style="width:100%"></div>
+          <div id="boss-hp-fill" style="width:100%"></div>
+          <div class="bar-txt" id="boss-hp-txt">1000 / 1000</div>
+        </div>
+      </div>
+
+      <div id="boss-prog-hud" class="interactive">
+        <div class="prog-mini-bar" id="boss-prog-bar"><div id="boss-prog-fill" style="width:0%"></div></div>
+        <span id="boss-prog-txt">Diệt quái gọi Trùm: 0 / 60</span>
+        <button id="btn-summon-boss" class="hidden" onclick="MonsterSys.summonBoss()">🔥 TRIỆU HỒI TRÙM</button>
+        <button id="btn-go-hunt" class="hidden btn-gold-sm" onclick="UI.open('map')">⚔ Ra Đồng Săn Quái</button>
+      </div>
+    </div>
+
+    <!-- Phải trên: Bản đồ nhỏ -->
+    <div class="hud-minimap interactive">
+      <div class="mm-head">
+        <div>
+          <div id="hud-zone-name">Đồng Cỏ Xanh</div>
+          <div id="hud-zone-sub">Tầng 1 · Quái Lv.1+</div>
+        </div>
+        <div style="display:flex; gap:4px">
+          <button class="mm-icon-btn" id="btn-home" title="Về Làng Kiếm Hiệp (Khu An Toàn)" onclick="UI.travelZone(0)">🏮</button>
+          <button class="mm-icon-btn" id="btn-sound" title="Bật/Tắt âm thanh" onclick="UI.toggleSound()">🔊</button>
+          <button class="mm-icon-btn" title="Bản đồ thế giới (M)" onclick="UI.open('map')">🗺️</button>
+        </div>
+      </div>
+      <canvas id="minimap" width="156" height="156" title="Nhấp để mở Bản đồ thế giới (M)" onclick="UI.open('map')"></canvas>
+    </div>
+
+    <!-- Trái dưới: Nhật ký -->
+    <div id="combat-log" class="interactive"></div>
+
+    <!-- Giữa dưới: Thanh Kỹ Năng & Bình Thuốc -->
+    <div class="hud-action-dock interactive">
+      <div id="skill-slots"></div>
+      <div class="dock-sep"></div>
+      <div class="potion-slots">
+        <div class="act-slot" onclick="CombatSys.usePotion('hp')"
+             onmouseenter="UI.showRawTooltip('<div class=\'tt-name\' style=\'color:#ff5a6a\'>🧪 Bình Máu [Phím Q]</div><div class=\'tt-desc\'>Hồi ngay <b>40%</b> Máu tối đa. Mua thêm tại Cửa hàng (B).</div>')"
+             onmouseleave="UI.hideTooltip()">
+          <img class="pot-img" id="pot-hp-img" alt="HP">
+          <div class="cd-curtain" id="pot-hp-cd"></div>
+          <span class="key-badge">Q</span>
+          <span class="cnt-badge" id="pot-hp-cnt">6</span>
+        </div>
+        <div class="act-slot" onclick="CombatSys.usePotion('mp')"
+             onmouseenter="UI.showRawTooltip('<div class=\'tt-name\' style=\'color:#5aa8ff\'>🧪 Bình Mana [Phím E]</div><div class=\'tt-desc\'>Hồi ngay <b>50%</b> Mana tối đa. Mua thêm tại Cửa hàng (B).</div>')"
+             onmouseleave="UI.hideTooltip()">
+          <img class="pot-img" id="pot-mp-img" alt="MP">
+          <div class="cd-curtain" id="pot-mp-cd"></div>
+          <span class="key-badge">E</span>
+          <span class="cnt-badge" id="pot-mp-cnt">4</span>
+        </div>
+      </div>
+      <div class="dock-sep"></div>
+      <button id="btn-auto" onclick="UI.toggleAuto()" title="Tự động săn quái, nhặt đồ & tung chiêu (Phím T)">
+        <span>⚔ TỰ ĐỘNG</span>
+        <small>[Phím T]</small>
+      </button>
+      <div class="xp-dock-bar" id="hud-xp-bar"
+           onmouseenter="UI.showRawTooltip('<div class=\'tt-name\' style=\'color:#ffd76a\'>⭐ Kinh Nghiệm</div><div class=\'tt-desc\'>' + document.getElementById('hud-xp-txt').textContent + '</div>')"
+           onmouseleave="UI.hideTooltip()">
+        <div id="hud-xp-fill"></div>
+      </div>
+      <span id="hud-xp-txt" class="hidden"></span>
+    </div>
+
+    <!-- Phải dưới: Nút Mở Các Hệ Thống -->
+    <div class="hud-menu-dock interactive">
+      <button class="nav-btn" onclick="UI.open('char')">
+        <span class="ni">🎒</span>
+        <span class="nl">Nhân Vật (C)</span>
+        <span class="nav-badge" id="badge-char">!</span>
+      </button>
+      <button class="nav-btn" onclick="UI.open('skills')">
+        <span class="ni">⚡</span>
+        <span class="nl">Kỹ Năng (K)</span>
+        <span class="nav-badge" id="badge-skills">1</span>
+      </button>
+      <button class="nav-btn" onclick="UI.open('shop')">
+        <span class="ni">🏪</span>
+        <span class="nl">Cửa Hàng (B)</span>
+      </button>
+      <button class="nav-btn" onclick="UI.open('map')">
+        <span class="ni">🗺️</span>
+        <span class="nl">Bản Đồ (M)</span>
+      </button>
+      <button class="nav-btn" onclick="UI.open('menu')">
+        <span class="ni">⚙️</span>
+        <span class="nl">Menu</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- CỬA SỔ ĐA NĂNG (MODALS) -->
+  <div id="modal-wrap" class="hidden">
+    <div id="modal-box"></div>
+  </div>
+
+  <!-- MÀN HÌNH HỒI SINH -->
+  <div id="death-wrap" class="hidden">
+    <div class="death-box">
+      <h2>☠ BẠN ĐÃ TRỌNG THƯƠNG</h2>
+      <p>Rơi mất <b id="death-lost" style="color:#ffd76a">0</b> vàng · Tự động hồi sinh sau <b id="death-sec">4.0</b> giây...</p>
+      <button class="btn-gold" onclick="CombatSys.respawn()">✨ Hồi Sinh Ngay</button>
+    </div>
+  </div>
+
+  <!-- BANNER, TOAST & TOOLTIP -->
+  <div id="banner"></div>
+  <div id="toast"></div>
+  <div id="tooltip"></div>
+
+  <!-- ENTRY POINT (ES MODULES) -->
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

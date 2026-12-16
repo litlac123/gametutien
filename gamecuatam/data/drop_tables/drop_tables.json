@@ -1,0 +1,93 @@
+{
+  "tables": {
+    "newbie_wildlife": {
+      "gold": [4, 10],
+      "spirit_stones_chance": 0.18,
+      "spirit_stones": [1, 2],
+      "equip_chance": 0.12,
+      "items": [
+        { "id": "hp_potion_s", "chance": 0.14, "min": 1, "max": 1 },
+        { "id": "enh_stone",   "chance": 0.10, "min": 1, "max": 1 }
+      ]
+    },
+    "village_predator": {
+      "gold": [10, 22],
+      "spirit_stones_chance": 0.30,
+      "spirit_stones": [1, 3],
+      "equip_chance": 0.18,
+      "items": [
+        { "id": "wolf_fang",   "chance": 0.45, "min": 1, "max": 1 },
+        { "id": "hp_potion_s", "chance": 0.16, "min": 1, "max": 1 },
+        { "id": "enh_stone",   "chance": 0.16, "min": 1, "max": 2 }
+      ]
+    },
+    "bamboo_forest": {
+      "gold": [22, 48],
+      "spirit_stones_chance": 0.42,
+      "spirit_stones": [2, 5],
+      "equip_chance": 0.22,
+      "gem_chance": 0.12,
+      "items": [
+        { "id": "spirit_herb", "chance": 0.35, "min": 1, "max": 2 },
+        { "id": "enh_stone",   "chance": 0.24, "min": 1, "max": 2 },
+        { "id": "mp_potion_s", "chance": 0.16, "min": 1, "max": 1 }
+      ]
+    },
+    "crystal_cave": {
+      "gold": [45, 95],
+      "spirit_stones_chance": 0.58,
+      "spirit_stones": [4, 9],
+      "equip_chance": 0.26,
+      "gem_chance": 0.20,
+      "items": [
+        { "id": "black_iron",  "chance": 0.38, "min": 1, "max": 2 },
+        { "id": "enh_stone",   "chance": 0.30, "min": 1, "max": 3 },
+        { "id": "hp_potion_s", "chance": 0.20, "min": 1, "max": 2 }
+      ]
+    },
+    "boss_fire_fox": {
+      "gold": [220, 360],
+      "spirit_stones_chance": 1.0,
+      "spirit_stones": [18, 28],
+      "equip_count": 3,
+      "min_rarity": 2,
+      "signature_id": "bow_fire_spirit",
+      "signature_chance": 0.45,
+      "gem_chance": 0.85,
+      "items": [
+        { "id": "ancient_relic_shard", "chance": 1.0, "min": 1, "max": 1 },
+        { "id": "enh_stone", "chance": 1.0, "min": 3, "max": 5 }
+      ]
+    },
+    "boss_ancient_treant": {
+      "gold": [520, 820],
+      "spirit_stones_chance": 1.0,
+      "spirit_stones": [35, 55],
+      "equip_count": 3,
+      "min_rarity": 3,
+      "signature_id": "armor_ancient_wood",
+      "signature_chance": 0.45,
+      "gem_chance": 1.0,
+      "items": [
+        { "id": "ancient_relic_shard", "chance": 1.0, "min": 1, "max": 1 },
+        { "id": "spirit_herb", "chance": 1.0, "min": 4, "max": 6 },
+        { "id": "enh_stone", "chance": 1.0, "min": 4, "max": 7 }
+      ]
+    },
+    "boss_frost_demon": {
+      "gold": [1100, 1650],
+      "spirit_stones_chance": 1.0,
+      "spirit_stones": [75, 110],
+      "equip_count": 4,
+      "min_rarity": 3,
+      "signature_id": "jade_frost_heart",
+      "signature_chance": 0.45,
+      "gem_chance": 1.0,
+      "items": [
+        { "id": "ancient_relic_shard", "chance": 1.0, "min": 2, "max": 2 },
+        { "id": "black_iron", "chance": 1.0, "min": 4, "max": 6 },
+        { "id": "enh_stone", "chance": 1.0, "min": 6, "max": 10 }
+      ]
+    }
+  }
+}

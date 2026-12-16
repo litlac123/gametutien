@@ -1,0 +1,95 @@
+{
+  "levelCurve": {
+    "base": 60,
+    "factor": 40,
+    "exponent": 1.6,
+    "statPointsPerLv": 3,
+    "skillPointsPerLv": 1
+  },
+  "caps": {
+    "crit": 75,
+    "cdr": 40,
+    "lifesteal": 15,
+    "moveSpeedMult": 1.6,
+    "maxDamageReduction": 0.75
+  },
+  "startingResources": {
+    "gold": 120,
+    "potions": { "hp": 6, "mp": 4 }
+  },
+  "statAllocation": {
+    "str": { "name": "Sức Mạnh", "icon": "💪", "desc": "+2.2 Tấn công", "atk": 2.2 },
+    "vit": { "name": "Thể Lực", "icon": "❤️", "desc": "+14 Máu, +0.4 Phòng thủ", "maxHp": 14, "def": 0.4 },
+    "int": { "name": "Trí Tuệ", "icon": "🔮", "desc": "+6 Mana, +1% ST kỹ năng", "maxMp": 6, "skillDmg": 1.0 },
+    "agi": { "name": "Nhanh Nhẹn", "icon": "🍃", "desc": "+0.25% Chí mạng, +0.8% Tốc đánh", "crit": 0.25, "aspd": 0.8 }
+  },
+  "classes": {
+    "warrior": {
+      "name": "Chiến Binh",
+      "title": "Kiếm Sĩ Thép Đỏ",
+      "desc": "Cận chiến bền bỉ, lao thẳng vào đám đông và nghiền nát kẻ thù bằng những nhát chém uy lực.",
+      "color": "#e74c3c",
+      "accent": "#f6c445",
+      "skin": "#f2c9a0",
+      "hair": "#3b2416",
+      "base": {
+        "hp": 170, "mp": 60, "atk": 14, "def": 9,
+        "crit": 5, "critDmg": 150, "aspd": 1.25,
+        "speed": 205, "range": 80, "hpRegen": 2.5, "mpRegen": 2.2
+      },
+      "grow": { "hp": 21, "mp": 4, "atk": 2.7, "def": 1.5, "hpRegen": 0.35, "mpRegen": 0.15 },
+      "weapon": "sword",
+      "attack": "melee",
+      "rating": { "Tấn công": 4, "Phòng thủ": 5, "Tốc độ": 3, "Phép thuật": 1 },
+      "skills": ["whirlwind", "charge", "warcry", "swordrain"]
+    },
+    "mage": {
+      "name": "Pháp Sư",
+      "title": "Hiền Giả Nguyên Tố",
+      "desc": "Điều khiển lửa, sét và băng. Sát thương diện rộng khủng khiếp nhưng thể chất mong manh.",
+      "color": "#5b6cff",
+      "accent": "#b38cff",
+      "skin": "#f5d2b3",
+      "hair": "#e8e8f5",
+      "base": {
+        "hp": 115, "mp": 150, "atk": 17, "def": 4,
+        "crit": 6, "critDmg": 160, "aspd": 1.05,
+        "speed": 195, "range": 390, "hpRegen": 1.2, "mpRegen": 5.5
+      },
+      "grow": { "hp": 13, "mp": 10, "atk": 3.1, "def": 0.8, "hpRegen": 0.35, "mpRegen": 0.15 },
+      "weapon": "staff",
+      "attack": "bolt",
+      "rating": { "Tấn công": 5, "Phòng thủ": 1, "Tốc độ": 2, "Phép thuật": 5 },
+      "skills": ["fireball", "chain", "frostnova", "meteor"]
+    },
+    "archer": {
+      "name": "Xạ Thủ",
+      "title": "Nữ Cung Thủ Kiếm Hiệp",
+      "desc": "Thân pháp uyển chuyển, chí mạng cao. Bắn hạ kẻ thù từ xa với cung ngọc và lướt né đòn như cơn gió.",
+      "color": "#2ecc71",
+      "accent": "#e6d36a",
+      "skin": "#f3d0ad",
+      "hair": "#1b1d24",
+      "base": {
+        "hp": 135, "mp": 90, "atk": 15, "def": 5,
+        "crit": 12, "critDmg": 170, "aspd": 1.5,
+        "speed": 220, "range": 420, "hpRegen": 1.6, "mpRegen": 3.2
+      },
+      "grow": { "hp": 15, "mp": 6, "atk": 2.8, "def": 1.0, "hpRegen": 0.35, "mpRegen": 0.15 },
+      "weapon": "bow",
+      "attack": "arrow",
+      "spriteSheet": {
+        "run": "assets/archer_run_sheet.png",
+        "runFrames": 8,
+        "idle": "assets/archer_idle.png",
+        "attack": "assets/archer_attack.png",
+        "frameW": 192,
+        "frameH": 224,
+        "drawHeight": 86,
+        "muzzle": { "x": 0.297, "y": 0.643 }
+      },
+      "rating": { "Tấn công": 4, "Phòng thủ": 2, "Tốc độ": 5, "Phép thuật": 2 },
+      "skills": ["multishot", "roll", "pierce", "arrowrain"]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "rarities": [
+    { "index": 0, "id": "common",    "name": "Phổ Thông",    "color": "#cfd4dc", "mult": 1.00, "affix_count": 0, "weight": 520 },
+    { "index": 1, "id": "refined",   "name": "Tinh Xảo",     "color": "#5ee26a", "mult": 1.25, "affix_count": 1, "weight": 260 },
+    { "index": 2, "id": "rare",      "name": "Hiếm",         "color": "#4aa8ff", "mult": 1.58, "affix_count": 2, "weight": 130 },
+    { "index": 3, "id": "epic",      "name": "Sử Thi",       "color": "#c061ff", "mult": 2.05, "affix_count": 3, "weight": 52 },
+    { "index": 4, "id": "legendary", "name": "Truyền Thuyết","color": "#ffae2b", "mult": 2.75, "affix_count": 4, "weight": 22 },
+    { "index": 5, "id": "divine",    "name": "Thần Khí",     "color": "#ff4d6d", "mult": 3.55, "affix_count": 5, "weight": 8 },
+    { "index": 6, "id": "immortal",  "name": "Tiên Khí",     "color": "#3df5e8", "mult": 4.60, "affix_count": 6, "weight": 2 }
+  ],
+  "slots": [
+    { "id": "weapon",   "name": "Vũ Khí",     "icon": "🏹", "sprite": "res://assets/weapons/weapon.png", "high_tier_sprite": "res://assets/weapons/weapon_high.png", "main": { "atk": [8, 3.6] } },
+    { "id": "helmet",   "name": "Mũ",         "icon": "🪖", "sprite": "res://assets/armor/helmet.png",   "main": { "def": [2, 0.9], "hp": [14, 5.0] } },
+    { "id": "armor",    "name": "Áo Giáp",    "icon": "🥋", "sprite": "res://assets/armor/armor.png",    "main": { "def": [4, 1.6], "hp": [26, 9.0] } },
+    { "id": "pants",    "name": "Quần",       "icon": "👖", "sprite": "res://assets/armor/pants.png",    "main": { "def": [3, 1.1], "hp": [18, 6.5] } },
+    { "id": "boots",    "name": "Giày",       "icon": "👢", "sprite": "res://assets/armor/boots.png",    "main": { "def": [2, 0.7], "move_speed": [6, 0.6], "evasion": [1.5, 0.2] } },
+    { "id": "ring",     "name": "Nhẫn",       "icon": "💍", "sprite": "res://assets/items/ring.png",     "main": { "atk": [3, 1.1], "crit": [2.0, 0.25] } },
+    { "id": "necklace", "name": "Dây Chuyền", "icon": "📿", "sprite": "res://assets/items/necklace.png", "main": { "atk": [2, 0.9], "accuracy": [2.5, 0.3] } },
+    { "id": "jade",     "name": "Ngọc Bội",   "icon": "🟢", "sprite": "res://assets/items/jade.png",     "main": { "hp": [20, 7.0], "mp": [14, 4.0] } },
+    { "id": "relic",    "name": "Pháp Bảo",   "icon": "🔮", "sprite": "res://assets/items/relic.png",    "main": { "atk": [4, 1.5], "crit_dmg": [8.0, 0.8] } }
+  ],
+  "tiers": ["Thanh Trúc", "Tinh Thiết", "Bạch Ngân", "Huyền Thiết", "Linh Ngọc", "Thiên Tinh"],
+  "prefixes": ["Thanh Phong", "Lưu Vân", "Truy Nguyệt", "Phá Thiên", "Huyền Băng", "Xích Hỏa", "Thái Cổ", "Cửu Thiên"],
+  "affix_pool": [
+    { "stat": "atk",        "name": "Công kích",       "min": 2.0,  "max": 5.0,  "per_lv": 0.8, "pct": false },
+    { "stat": "def",        "name": "Phòng thủ",       "min": 1.0,  "max": 3.5,  "per_lv": 0.5, "pct": false },
+    { "stat": "hp",         "name": "Sinh lực",        "min": 15.0, "max": 35.0, "per_lv": 5.5, "pct": false },
+    { "stat": "mp",         "name": "Nội lực",         "min": 8.0,  "max": 18.0, "per_lv": 2.2, "pct": false },
+    { "stat": "crit",       "name": "Tỷ lệ chí mạng",  "min": 1.2,  "max": 4.2,  "per_lv": 0.05,"pct": true },
+    { "stat": "crit_dmg",   "name": "ST chí mạng",     "min": 6.0,  "max": 22.0, "per_lv": 0.2, "pct": true },
+    { "stat": "aspd_pct",   "name": "Tốc độ đánh",     "min": 3.0,  "max": 10.0, "per_lv": 0.1, "pct": true },
+    { "stat": "evasion",    "name": "Né tránh",        "min": 1.0,  "max": 3.5,  "per_lv": 0.05,"pct": true },
+    { "stat": "accuracy",   "name": "Chính xác",       "min": 1.5,  "max": 4.5,  "per_lv": 0.05,"pct": true }
+  ],
+  "signature_drops": {
+    "bow_fire_spirit": {
+      "slot": "weapon", "name": "Cung Hỏa Linh Cửu Vĩ", "rarity": 4, "req_lv": 8,
+      "sprite": "res://assets/weapons/bow_fire_spirit.png",
+      "bonus": { "atk": 46, "crit": 7.5, "crit_dmg": 25.0 },
+      "desc": "Bảo cung luyện từ linh hỏa của Hỏa Hồ, mũi tên bắn ra mang theo tàn lửa thiêu đốt."
+    },
+    "armor_ancient_wood": {
+      "slot": "armor", "name": "Thanh Mộc Linh Giáp", "rarity": 4, "req_lv": 16,
+      "sprite": "res://assets/armor/armor_ancient_wood.png",
+      "bonus": { "def": 38, "hp": 320, "evasion": 5.0 },
+      "desc": "Chiến giáp kết từ lõi Cổ Thụ ngàn năm trong Rừng Trúc, nhẹ tựa lông hồng mà cứng hơn huyền thiết."
+    },
+    "jade_frost_heart": {
+      "slot": "jade", "name": "Ngọc Băng Tâm Huyền Giao", "rarity": 5, "req_lv": 24,
+      "sprite": "res://assets/items/jade_frost_heart.png",
+      "bonus": { "atk": 55, "hp": 420, "mp": 180, "crit": 9.0 },
+      "desc": "Thần khí ngưng tụ hàn khí vạn năm của Băng Giao Ma Tướng."
+    }
+  },
+  "enhancement": {
+    "max_level": 15,
+    "bonus_per_level": 0.10,
+    "gold_base": 45,
+    "gold_per_lv": 14,
+    "stone_item_id": "enh_stone",
+    "base_chance": 0.95,
+    "chance_decay": 0.045,
+    "min_chance": 0.30
+  },
+  "gems": {
+    "gem_atk":  { "name": "Hồng Ngọc Công Kích", "stat": "atk",      "values": [6, 15, 34, 75],      "color": "#ff5c6c", "sprite": "res://assets/items/gem_atk.png" },
+    "gem_def":  { "name": "Hoàng Ngọc Phòng Thủ","stat": "def",      "values": [4, 10, 22, 48],      "color": "#f5c451", "sprite": "res://assets/items/gem_def.png" },
+    "gem_hp":   { "name": "Lục Ngọc Sinh Lực",   "stat": "hp",       "values": [45, 110, 250, 560],  "color": "#5ee26a", "sprite": "res://assets/items/gem_hp.png" },
+    "gem_crit": { "name": "Tử Ngọc Chí Mạng",    "stat": "crit",     "values": [1.8, 3.8, 7.0, 12.0],"color": "#c061ff", "sprite": "res://assets/items/gem_crit.png" },
+    "gem_aspd": { "name": "Lam Ngọc Tốc Đánh",   "stat": "aspd_pct", "values": [3.5, 7.5, 13.0, 22.0],"color": "#4aa8ff", "sprite": "res://assets/items/gem_aspd.png" }
+  }
+}

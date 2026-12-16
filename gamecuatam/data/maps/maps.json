@@ -1,0 +1,76 @@
+{
+  "maps": [
+    {
+      "id": "tan_thu_thon",
+      "name": "Tân Thủ Thôn",
+      "level_range": "1 – 10",
+      "min_level": 1,
+      "playable_mvp": true,
+      "theme": "village",
+      "world_size": 3400,
+      "safe_radius": 650.0,
+      "monsters": ["rabbit", "chicken", "hedgehog", "boar", "deer", "wolf"],
+      "max_monsters": 28,
+      "boss_id": "fire_fox",
+      "boss_pos": [1700, 320],
+      "desc": "Ngôi làng cổ yên bình với 4 Cổng Đông – Tây – Nam – Bắc và 7 vị tiền bối hướng dẫn. Bước ra ngoài cổng là thảo nguyên săn thú luyện cấp và sào huyệt Hỏa Hồ ở cực Bắc."
+    },
+    {
+      "id": "rung_truc",
+      "name": "Rừng Trúc Linh Khí",
+      "level_range": "10 – 20",
+      "min_level": 6,
+      "playable_mvp": true,
+      "theme": "forest",
+      "world_size": 3200,
+      "safe_radius": 0.0,
+      "monsters": ["wolf", "spider", "serpent"],
+      "max_monsters": 26,
+      "boss_id": "ancient_treant",
+      "boss_pos": [2450, 780],
+      "desc": "Rừng trúc bạt ngàn ẩn chứa Thanh Linh Thảo, Bia Đá Cổ Tu Tiên và lối vào Hang Động Linh Thạch. Nơi Cổ Thụ Yêu Vương trấn giữ."
+    },
+    {
+      "id": "son_coc_hang_dong",
+      "name": "Sơn Cốc – Hang Động Linh Thạch",
+      "level_range": "20 – 30",
+      "min_level": 14,
+      "playable_mvp": true,
+      "theme": "cave",
+      "world_size": 3200,
+      "safe_radius": 0.0,
+      "monsters": ["spider", "crystal_golem", "shadow_bat"],
+      "max_monsters": 26,
+      "boss_id": "frost_demon",
+      "boss_pos": [1600, 620],
+      "desc": "Lòng núi ngầm rực sáng tinh thể linh thạch xanh tím, cất giấu Rương Kho Báu cổ đại và được Băng Giao Ma Tướng canh giữ."
+    },
+    {
+      "id": "ma_vuc",
+      "name": "Ma Vực Hắc Ám",
+      "level_range": "35 – 50",
+      "min_level": 35,
+      "playable_mvp": false,
+      "theme": "void",
+      "desc": "Vùng đất ma khí ngút trời, mở khóa sau khi đột phá Kim Đan (Giai đoạn mở rộng)."
+    },
+    {
+      "id": "tien_son",
+      "name": "Tiên Sơn Vân Hải",
+      "level_range": "50 – 70",
+      "min_level": 50,
+      "playable_mvp": false,
+      "theme": "mountain",
+      "desc": "Thánh địa các đại môn phái và bí cảnh linh thú (Giai đoạn mở rộng)."
+    },
+    {
+      "id": "cam_dia",
+      "name": "Thái Cổ Cấm Địa",
+      "level_range": "70+",
+      "min_level": 70,
+      "playable_mvp": false,
+      "theme": "abyss",
+      "desc": "Nơi phong ấn bí mật tối hậu của Cổ Ngọc Huyền Giới (Giai đoạn mở rộng)."
+    }
+  ]
+}
