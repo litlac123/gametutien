@@ -42,6 +42,43 @@ func _ready() -> void:
 		print("  [%s] cay tai %s: con cach dich %.0f px" % ["OK" if ok else "FAIL", str(tree_pos), d])
 		if not ok:
 			fails += 1
+	# Mép bản đồ: nhân vật bị chặn ở rìa, đích nằm trong đất liền
+	var ws := float(world.get("world_size"))
+	for edge in [[Vector2(ws - 65.0, 1300.0), Vector2(ws - 420.0, 1000.0)], [Vector2(65.0, 2200.0), Vector2(420.0, 2500.0)], [Vector2(1300.0, ws - 65.0), Vector2(1000.0, ws - 420.0)]]:
+		var e_goal: Vector2 = edge[1]
+		if not bool(world.call("is_world_pos_walkable", e_goal)):
+			continue
+		tried += 1
+		p.global_position = edge[0]
+		p.call("_compute_path_to", e_goal)
+		var path: PackedVector2Array = p.get("_nav_path")
+		var outside := false
+		for wp in path:
+			if wp.x < 65.0 or wp.x > ws - 65.0 or wp.y < 85.0 or wp.y > ws - 65.0:
+				outside = true
+		await _frames(240)
+		var ed := p.global_position.distance_to(e_goal)
+		var e_ok := ed < 40.0 and not outside
+		print("  [%s] mep ban do tu %s: con cach dich %.0f px, duong ra ngoai vien=%s" % ["OK" if e_ok else "FAIL", str(edge[0]), ed, str(outside)])
+		if not e_ok:
+			fails += 1
+	# Đúng chỗ bot bị kẹt khi chơi thử: mép phải Rừng Trúc
+	GameManager.travel_to_map("rung_truc")
+	await _frames(15)
+	world = GameManager.world_node
+	p = GameManager.player_node
+	for e in get_tree().get_nodes_in_group("enemies"):
+		e.queue_free()
+	await _frames(2)
+	tried += 1
+	var rt_goal := Vector2(2208.0, 1289.0)
+	p.global_position = Vector2(3135.0, 1744.0)
+	p.call("_compute_path_to", rt_goal)
+	await _frames(600)
+	var rd := p.global_position.distance_to(rt_goal)
+	print("  [%s] mep phai Rung Truc (3135,1744): con cach dich %.0f px" % ["OK" if rd < 40.0 else "FAIL", rd])
+	if rd >= 40.0:
+		fails += 1
 	GameManager.is_in_game = false
 	SaveManager.delete_slot(TEST_SLOT)
 	print("=== STUCK TEST: %d/%d dat ===" % [tried - fails, tried])
