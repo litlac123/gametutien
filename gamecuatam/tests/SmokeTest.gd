@@ -56,6 +56,7 @@ func _ready() -> void:
 		if _ui.get("_npc_backdrop").visible:
 			_ui.get("_npc_backdrop").visible = false
 
+	var p: Node2D = GameManager.player_node
 	_check(p.get("_tex_back_run") != null and p.get("_tex_shoot") != null, "Đã nạp Sprite Chạy Quay Lưng 8 frame & Bắn Cung 4 frame")
 	var sk_rects: Array = _ui.get("_skill_icon_rects")
 	_check(sk_rects.size() == 4 and sk_rects[0].texture != null, "Thanh HUD đã nạp đủ Icon Kỹ Năng 2D Anime")
@@ -63,7 +64,6 @@ func _ready() -> void:
 	_check(bgm_pl != null and bgm_pl.playing, "Nhạc nền Cổ Trang Ngũ Cung (Đàn Tranh & Sáo) đang phát")
 
 	# 2. Click-to-Move
-	var p: Node2D = GameManager.player_node
 	var start := p.global_position
 	p.set("move_target", start + Vector2(200, 0))
 	p.set("has_move_target", true)

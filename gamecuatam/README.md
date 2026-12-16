@@ -11,8 +11,8 @@ Dự án **`gamecuatam`** là bản kết hợp hoàn chỉnh giữa toàn bộ 
 
 Thư mục dự án đã tích hợp sẵn bộ chạy chính thức **Godot Engine 4.4 (`win64`)** tại `engine/` để bạn chạy ngay lập tức mà không cần cài đặt thêm:
 
-- **Chơi game ngay:** Nhấp đúp vào **`CHOI_GAME.bat`** trong thư mục `d:\lamgame\gamecuatam\`.
-- **Mở trình chỉnh sửa Godot 4.4 Editor:** Nhấp đúp vào **`MO_EDITOR_GODOT44.bat`** (hoặc mở Godot 4.4 của bạn → **Import** → chọn `d:\lamgame\gamecuatam\project.godot` → nhấn **F5**).
+- **Chơi game ngay:** Nhấp đúp vào **`CHOI_GAME.bat`** trong thư mục `gamecuatam\`.
+- **Mở trình chỉnh sửa Godot 4.4 Editor:** Nhấp đúp vào **`MO_EDITOR_GODOT44.bat`** (hoặc mở Godot 4.4 của bạn → **Import** → chọn `gamecuatam\project.godot` → nhấn **F5**).
 
 ---
 
