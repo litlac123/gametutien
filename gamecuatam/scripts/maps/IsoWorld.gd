@@ -219,23 +219,41 @@ func _nearest_walkable_cell(target_c: Vector2i) -> Vector2i:
 			return best
 	return target_c
 
+const BODY_CLEARANCE := 14.0 # ~ bán kính thân nhân vật (13) để đường thẳng không cạ mép vật cản
+
 func _has_grid_line_of_sight(a: Vector2, b: Vector2) -> bool:
 	var dist := a.distance_to(b)
 	if dist <= 16.0:
 		return true
-	var steps := maxi(2, int(ceil(dist / 16.0)))
+	# Kiểm tra cả 2 mép thân nhân vật, không chỉ đường tâm: tránh đi thẳng rồi kẹt vào gốc cây / cột
+	var side := (b - a).orthogonal().normalized() * BODY_CLEARANCE
+	var steps := maxi(2, int(ceil(dist / 12.0)))
 	for i in range(1, steps + 1):
 		var p := a.lerp(b, float(i) / float(steps))
 		if _astar.is_point_solid(_world_to_cell(p)):
 			return false
+		if _astar.is_point_solid(_world_to_cell(p + side)) or _astar.is_point_solid(_world_to_cell(p - side)):
+			return false
 	return true
 
-func find_world_path(from_pos: Vector2, to_pos: Vector2) -> PackedVector2Array:
+## Điểm đi được gần nhất (tâm ô trống) — dùng để gỡ kẹt nhân vật
+func get_nearest_walkable_point(pos: Vector2) -> Vector2:
+	var c := _world_to_cell(pos)
+	if not _astar.is_point_solid(c):
+		# Ô hiện tại trống nhưng thân vẫn cạ vật cản: đẩy về tâm ô cho thoát mép
+		return _cell_to_world(c)
+	return _cell_to_world(_nearest_walkable_cell(c))
+
+## Luôn chạy A* (không đi đường thẳng tắt) — dùng khi nhân vật bị kẹt
+func find_world_path_astar(from_pos: Vector2, to_pos: Vector2) -> PackedVector2Array:
+	return find_world_path(from_pos, to_pos, true)
+
+func find_world_path(from_pos: Vector2, to_pos: Vector2, force_astar: bool = false) -> PackedVector2Array:
 	var clamped_to := Vector2(
 		clampf(to_pos.x, 68.0, float(world_size) - 68.0),
 		clampf(to_pos.y, 88.0, float(world_size) - 68.0)
 	)
-	if is_world_pos_walkable(clamped_to) and _has_grid_line_of_sight(from_pos, clamped_to):
+	if not force_astar and is_world_pos_walkable(clamped_to) and _has_grid_line_of_sight(from_pos, clamped_to):
 		return PackedVector2Array([clamped_to])
 
 	var c_start := _nearest_walkable_cell(_world_to_cell(from_pos))
