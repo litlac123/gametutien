@@ -136,6 +136,14 @@ func _init_astar_grid() -> void:
 	_astar.default_compute_heuristic = AStarGrid2D.HEURISTIC_OCTILE
 	_astar.default_estimate_heuristic = AStarGrid2D.HEURISTIC_OCTILE
 	_astar.update()
+	# Viền bản đồ: nhân vật bị giữ trong [65, size-65] x [85, size-65] (PlayerController._clamp_to_world).
+	# Ô nằm ngoài vùng đó phải là vật cản, nếu không A* chỉ đường ra mép rồi nhân vật đứng đẩy mãi.
+	var ws := float(world_size)
+	for gy in range(_grid_dim):
+		for gx in range(_grid_dim):
+			var wc := _cell_to_world(Vector2i(gx, gy))
+			if wc.x < 65.0 or wc.x > ws - 65.0 or wc.y < 85.0 or wc.y > ws - 65.0:
+				_astar.set_point_solid(Vector2i(gx, gy), true)
 
 func _world_to_cell(pos: Vector2) -> Vector2i:
 	return Vector2i(
