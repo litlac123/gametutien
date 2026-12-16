@@ -1,8 +1,8 @@
 # HƯỚNG DẪN CHẠY THỬ & KẾT QUẢ KIỂM THỬ (TESTING)
 
 ## 1. Cách Mở & Chạy Game Trên Windows (Godot Engine 4.4)
-- **Cách 1 (Chơi ngay 1 cú nhấp chuột):** Nhấp đúp file `d:\lamgame\gamecuatam\CHOI_GAME.bat`.
-- **Cách 2 (Mở Godot 4.4 Editor để xem/chỉnh sửa Scene & Code):** Nhấp đúp file `d:\lamgame\gamecuatam\MO_EDITOR_GODOT44.bat` (hoặc mở Godot 4.4 → **Import** → chọn `d:\lamgame\gamecuatam\project.godot` → nhấn **`F5`**).
+- **Cách 1 (Chơi ngay 1 cú nhấp chuột):** Nhấp đúp file `gamecuatam\CHOI_GAME.bat`.
+- **Cách 2 (Mở Godot 4.4 Editor để xem/chỉnh sửa Scene & Code):** Nhấp đúp file `gamecuatam\MO_EDITOR_GODOT44.bat` (hoặc mở Godot 4.4 → **Import** → chọn `gamecuatam\project.godot` → nhấn **`F5`**).
 
 ## 2. Kiểm Thử Tự Động Bằng Engine Godot 4.4 Thật (`SmokeTest.tscn`)
 Chạy lệnh kiểm thử tự động không giao diện:
