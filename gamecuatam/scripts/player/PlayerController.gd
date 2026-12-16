@@ -15,6 +15,10 @@ var pending_interactable: Node2D = null
 var _nav_path: PackedVector2Array = PackedVector2Array()
 var _nav_idx: int = 0
 var _repath_timer: float = 0.0
+var _stuck_t: float = 0.0
+var _stuck_count: int = 0
+var _unreachable_enemy: Node2D = null
+var _unreachable_t: float = 0.0
 
 var facing_right: bool = true
 var facing_up: bool = false
@@ -291,11 +295,56 @@ func _physics_process(delta: float) -> void:
 	_update_facing_flags()
 
 	if is_moving:
+		var before := global_position
 		move_and_slide()
 		_clamp_to_world()
+		_check_stuck(delta, before, move_spd, key_dir.length_squared() > 0.01)
+	else:
+		_stuck_t = 0.0
 
 	_update_sprite_frame(is_moving)
 	queue_redraw()
+
+## Gỡ kẹt: nếu đang muốn đi mà gần như không nhích được (cạ vào gốc cây, cột, góc nhà...)
+## thì tìm đường lại; kẹt lâu thì đẩy ra ô trống gần nhất và bỏ mục tiêu không tới được.
+func _check_stuck(delta: float, before: Vector2, move_spd: float, by_keys: bool) -> void:
+	if by_keys:
+		_stuck_t = 0.0
+		return
+	var moved := global_position.distance_to(before)
+	if moved >= move_spd * delta * 0.25:
+		_stuck_t = 0.0
+		_stuck_count = 0
+		return
+	_stuck_t += delta
+	if _stuck_t < 0.35:
+		return
+	_stuck_t = 0.0
+	_stuck_count += 1
+	var world := GameManager.world_node
+	if _stuck_count >= 3 and world != null and world.has_method("get_nearest_walkable_point"):
+		# Kẹt lâu: đẩy nhân vật ra ô đi được gần nhất, bỏ mục tiêu hiện tại để Auto chọn con khác
+		global_position = world.call("get_nearest_walkable_point", global_position)
+		_stuck_count = 0
+		if target_enemy != null:
+			_unreachable_enemy = target_enemy
+			_unreachable_t = 4.0
+		target_enemy = null
+		has_move_target = false
+		clear_nav_path()
+		return
+	# Kẹt ngắn: bắt buộc tìm đường A* lại (bỏ qua đường thẳng)
+	var goal := move_target
+	if target_enemy != null and is_instance_valid(target_enemy):
+		goal = target_enemy.global_position
+	elif pending_interactable != null and is_instance_valid(pending_interactable):
+		goal = pending_interactable.global_position
+	if world != null and world.has_method("find_world_path_astar"):
+		_nav_path = world.call("find_world_path_astar", global_position, goal)
+		_nav_idx = 0
+		move_target = goal
+		has_move_target = true
+		_repath_timer = 0.8 # giữ đường mới một lúc, không bị đường thẳng cũ ghi đè ngay
 
 func _update_facing_flags() -> void:
 	if absf(facing_dir.x) > 0.05:
@@ -476,6 +525,9 @@ func _find_nearest_enemy(max_dist: float) -> Node2D:
 		if e == null or not is_instance_valid(e) or bool(e.get("is_dead")):
 			continue
 		var en := e as Node2D
+		# Auto tìm quái xa: tạm bỏ qua con vừa không tới được (đứng sau vật cản/suối)
+		if max_dist > 1000.0 and _unreachable_t > 0.0 and en == _unreachable_enemy:
+			continue
 		var d := global_position.distance_to(en.global_position)
 		if d < bd:
 			bd = d
@@ -507,6 +559,7 @@ func _update_timers(delta: float) -> void:
 	if _hit_flash_t > 0.0: _hit_flash_t -= delta
 	if _click_marker_t > 0.0: _click_marker_t -= delta
 	if _repath_timer > 0.0: _repath_timer -= delta
+	if _unreachable_t > 0.0: _unreachable_t -= delta
 	if _invuln_t > 0.0:
 		_invuln_t -= delta
 		if _invuln_t <= 0.0:
