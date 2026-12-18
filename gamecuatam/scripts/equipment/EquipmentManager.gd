@@ -175,6 +175,32 @@ func equip_from_bag(bag_index: int) -> bool:
 	EventBus.inventory_changed.emit()
 	return true
 
+## Auto: mặc món mạnh nhất trong túi cho từng ô (đủ cấp, mạnh hơn món đang mặc). Trả về số món đã thay.
+func auto_equip_best() -> int:
+	var changed := 0
+	var guard := 0
+	while guard < 12:
+		guard += 1
+		var best_i := -1
+		var best_gain := 0
+		for i in range(InventoryManager.equipment_bag.size()):
+			var it: Dictionary = InventoryManager.equipment_bag[i]
+			if PlayerManager.level < int(it.get("req_lv", 1)):
+				continue
+			var cur: Dictionary = equipped.get(str(it.get("slot", "weapon")), {})
+			var gain := get_item_power(it) - (0 if cur.is_empty() else get_item_power(cur))
+			if gain > best_gain:
+				best_gain = gain
+				best_i = i
+		if best_i < 0:
+			break
+		var name := str(InventoryManager.equipment_bag[best_i].get("name", ""))
+		if not equip_from_bag(best_i):
+			break
+		changed += 1
+		EventBus.combat_log_added.emit("[color=#ffd866]Auto: đã mặc [%s] (+%d Chiến lực)[/color]" % [name, best_gain])
+	return changed
+
 func unequip_slot(slot_id: String) -> bool:
 	if not equipped.has(slot_id):
 		return false
