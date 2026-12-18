@@ -82,4 +82,5 @@ func _ready() -> void:
 	GameManager.is_in_game = false
 	SaveManager.delete_slot(TEST_SLOT)
 	print("=== STUCK TEST: %d/%d dat ===" % [tried - fails, tried])
+	await AudioManager.shutdown_for_quit()
 	get_tree().quit(0 if fails == 0 and tried > 0 else 1)

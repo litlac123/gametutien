@@ -10,7 +10,10 @@ var player_node: Node2D = null
 var _autosave_timer: float = 0.0
 var _auto_upkeep_t: float = 0.0
 
+var _quitting: bool = false
+
 func _ready() -> void:
+	get_tree().auto_accept_quit = false # tự thoát sau khi dọn âm thanh (_quit_cleanly)
 	EventBus.player_leveled_up.connect(_on_player_leveled_up)
 
 func _process(delta: float) -> void:
@@ -115,5 +118,16 @@ func _compute_afk_rewards(saved_unix: int) -> Dictionary:
 	return { "minutes": minutes, "exp": exp_gain, "gold": gold_gain, "stones": stone_gain }
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST and is_in_game:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_quit_cleanly()
+
+## Đóng cửa sổ game: lưu, nhả âm thanh, chờ luồng âm thanh dọn xong rồi mới thoát
+## (tránh "ObjectDB instances leaked at exit" và lỗi khi thoát).
+func _quit_cleanly() -> void:
+	if _quitting:
+		return
+	_quitting = true
+	if is_in_game:
 		SaveManager.save_current_game()
+	await AudioManager.shutdown_for_quit()
+	get_tree().quit()

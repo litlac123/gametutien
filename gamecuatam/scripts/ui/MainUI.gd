@@ -1322,6 +1322,8 @@ func open_window(tab_id: String) -> void:
 	if not TAB_TITLES.has(tab_id):
 		tab_id = "char"
 	_npc_backdrop.visible = false
+	if tab_id != _current_tab or not _modal_backdrop.visible:
+		PetTabUI.pending_release_uid = "" # đổi tab / mở lại thì hủy lượt "bấm lần nữa để thả"
 	_current_tab = tab_id
 	_modal_title_lbl.text = str(TAB_TITLES[tab_id])
 	_modal_gold_lbl.text = "%d Vàng" % PlayerManager.gold
@@ -1342,6 +1344,7 @@ func open_window(tab_id: String) -> void:
 
 func close_window() -> void:
 	AudioManager.play_sfx("click")
+	PetTabUI.pending_release_uid = ""
 	_modal_backdrop.visible = false
 
 func _render_current_tab() -> void:

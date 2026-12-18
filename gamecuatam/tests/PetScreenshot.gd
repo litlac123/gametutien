@@ -40,4 +40,5 @@ func _ready() -> void:
 	await _shot("res://docs/screenshots/11_linh_thu_tab.png")
 	GameManager.is_in_game = false
 	SaveManager.delete_slot(5)
+	await AudioManager.shutdown_for_quit()
 	get_tree().quit(0)

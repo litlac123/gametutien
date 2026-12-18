@@ -87,4 +87,5 @@ func _ready() -> void:
 	print("Bot Cap %d: trung binh %.2f thu Cap 22+ trong vong 900px quanh tam (moi giay)" % [START_LEVEL, float(inner_high) / maxf(1.0, float(inner_samples))])
 	GameManager.is_in_game = false
 	SaveManager.delete_slot(TEST_SLOT)
+	await AudioManager.shutdown_for_quit()
 	get_tree().quit(0)

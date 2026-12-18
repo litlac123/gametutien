@@ -72,4 +72,5 @@ func _ready() -> void:
 	print("Tui do: ", InventoryManager.equipment_bag.size(), " trang bi, mac: ", EquipmentManager.equipped.keys())
 	GameManager.is_in_game = false
 	SaveManager.delete_slot(TEST_SLOT)
+	await AudioManager.shutdown_for_quit()
 	get_tree().quit(0)

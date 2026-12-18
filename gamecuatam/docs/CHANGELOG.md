@@ -1,5 +1,13 @@
 # NHẬT KÝ PHIÊN BẢN (CHANGELOG)
 
+## [0.2.2] - 2026-12-18 — Thoát game sạch, Auto tránh Boss quá cấp
+### Đã sửa
+- Thoát game không còn "ObjectDB instances leaked at exit": AudioManager nhả 2 kênh âm thanh (AudioStreamGeneratorPlayback) và chờ luồng âm thanh dọn xong rồi mới thoát; đóng cửa sổ thì lưu game trước.
+- Tab Linh Thú: đóng hoặc đổi tab thì hủy lượt "bấm lần nữa để thả".
+- Auto không chạy đi đánh Boss vượt Cấp + 3 ở mọi bản đồ (Boss đuổi tới gần thì vẫn đánh trả).
+- SmokeTest: sửa 2 hạng mục kiểm tra sai điểm (nhà gỗ, lòng suối Rừng Trúc), giờ đạt hết.
+- Thêm `tests/AutoBossTest.tscn`, `tests/QuitTest.tscn`; mọi bài test gọi `AudioManager.shutdown_for_quit()` trước khi thoát.
+
 ## [0.2.1] - 2026-12-18 — Sửa lỗi Linh Thú
 ### Đã sửa
 - Cho ăn linh thú đã chạm trần cấp (Cấp người chơi + 5) và đầy EXP không còn bị trừ Vàng / Thanh Linh Thảo; nút hiện "Đạt Trần Cấp".

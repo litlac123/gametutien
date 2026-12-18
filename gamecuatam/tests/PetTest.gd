@@ -188,4 +188,5 @@ func _ready() -> void:
 	GameManager.is_in_game = false
 	SaveManager.delete_slot(TEST_SLOT)
 	print("=== PET TEST: %s ===" % ("DAT" if _fails == 0 else "%d LOI" % _fails))
+	await AudioManager.shutdown_for_quit()
 	get_tree().quit(0 if _fails == 0 else 1)
