@@ -11,7 +11,7 @@
       "goal": 8,
       "unlock_level": 1,
       "next_quest": "q2_wolf_threat",
-      "rewards": { "exp": 160, "gold": 240, "spirit_stones": 15, "item_id": "hp_potion_s", "item_count": 3 }
+      "rewards": { "exp": 160, "gold": 120, "spirit_stones": 15, "item_id": "hp_potion_s", "item_count": 3 }
     },
     {
       "id": "q2_wolf_threat",
@@ -24,7 +24,7 @@
       "goal": 5,
       "unlock_level": 2,
       "next_quest": "q3_boss_firefox",
-      "rewards": { "exp": 340, "gold": 420, "spirit_stones": 25, "equip_rarity": 2 }
+      "rewards": { "exp": 340, "gold": 210, "spirit_stones": 25, "equip_rarity": 2 }
     },
     {
       "id": "q3_boss_firefox",
@@ -37,7 +37,7 @@
       "goal": 1,
       "unlock_level": 5,
       "next_quest": "q4_bamboo_herbs",
-      "rewards": { "exp": 950, "gold": 850, "spirit_stones": 60, "equip_rarity": 3 }
+      "rewards": { "exp": 950, "gold": 425, "spirit_stones": 60, "equip_rarity": 3 }
     },
     {
       "id": "q4_bamboo_herbs",
@@ -50,7 +50,7 @@
       "goal": 4,
       "unlock_level": 6,
       "next_quest": "q5_boss_treant",
-      "rewards": { "exp": 1400, "gold": 1100, "spirit_stones": 85, "item_id": "enh_stone", "item_count": 4 }
+      "rewards": { "exp": 1400, "gold": 550, "spirit_stones": 85, "item_id": "enh_stone", "item_count": 4 }
     },
     {
       "id": "q5_boss_treant",
@@ -63,7 +63,7 @@
       "goal": 1,
       "unlock_level": 12,
       "next_quest": "q6_boss_frostdemon",
-      "rewards": { "exp": 2800, "gold": 2200, "spirit_stones": 150, "equip_rarity": 4 }
+      "rewards": { "exp": 2800, "gold": 1100, "spirit_stones": 150, "equip_rarity": 4 }
     },
     {
       "id": "q6_boss_frostdemon",
@@ -76,7 +76,7 @@
       "goal": 1,
       "unlock_level": 16,
       "next_quest": "",
-      "rewards": { "exp": 6000, "gold": 5000, "spirit_stones": 350, "equip_rarity": 5 }
+      "rewards": { "exp": 6000, "gold": 2500, "spirit_stones": 350, "equip_rarity": 5 }
     },
     {
       "id": "q_daily_hunt",
@@ -88,7 +88,7 @@
       "goal": 12,
       "repeatable": true,
       "unlock_level": 1,
-      "rewards": { "exp": 320, "gold": 380, "spirit_stones": 20, "item_id": "enh_stone", "item_count": 2 }
+      "rewards": { "exp": 320, "gold": 190, "spirit_stones": 20, "item_id": "enh_stone", "item_count": 2 }
     }
   ]
 }
