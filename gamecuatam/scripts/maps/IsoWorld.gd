@@ -782,6 +782,16 @@ func _populate_spirit_island() -> void:
 func _recycle_far_monster() -> void:
 	if player == null:
 		return
+	# Ưu tiên dọn thú vượt Cấp người chơi + 5 đang đứng yên ngoài màn hình
+	for e in entities_root.get_children():
+		if e == null or not e.is_in_group("enemies") or bool(e.get("is_boss")) or bool(e.get("is_dead")):
+			continue
+		if int(e.get("state")) > 1 or int(e.get("enemy_level")) <= PlayerManager.level + 5:
+			continue
+		if (e as Node2D).global_position.distance_to(player.global_position) > 750.0:
+			e.remove_from_group("enemies")
+			e.queue_free()
+			return
 	for e in entities_root.get_children():
 		if e == null or not e.is_in_group("enemies") or bool(e.get("is_boss")) or bool(e.get("is_dead")):
 			continue
@@ -791,6 +801,14 @@ func _recycle_far_monster() -> void:
 			e.remove_from_group("enemies")
 			e.queue_free()
 			return
+
+## Điểm trên đảo ứng với một cấp quái (nghịch đảo của _pick_island_species): 65% quái mới sinh ở vùng hợp cấp người chơi
+func _island_pos_for_level(lv: float) -> Vector2:
+	var t := pow(clampf((lv - 8.0) / 20.0, 0.0, 1.0), 1.0 / 1.3)
+	var ang := randf() * TAU
+	var shore := island_radius_at(ang)
+	var dc := 470.0 + t * maxf(1.0, shore - 620.0) + randf_range(-40.0, 40.0)
+	return safe_center + Vector2.from_angle(ang) * maxf(480.0, dc)
 
 ## Đảo Linh Thú: chọn loài theo khoảng cách tới quảng trường (gần = yếu, gần bờ = mạnh)
 func _pick_island_species(mlist: Array, pos: Vector2) -> String:
@@ -813,8 +831,12 @@ func _spawn_one_monster() -> void:
 		return
 	var pos := Vector2.ZERO
 	var valid := false
+	var zoned := bool(map_data.get("zone_by_level", false))
+	var biased := zoned and randf() < 0.65
 	for _attempt in range(35):
 		pos = Vector2(randf_range(180.0, float(world_size) - 180.0), randf_range(180.0, float(world_size) - 180.0))
+		if biased:
+			pos = _island_pos_for_level(float(PlayerManager.level) + randf_range(-3.0, 2.0))
 		if safe_radius > 0.0 and pos.distance_to(safe_center) < safe_radius + 170.0:
 			continue
 		if player != null and pos.distance_to(player.global_position) < 260.0:

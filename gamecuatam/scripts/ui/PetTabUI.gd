@@ -2,6 +2,9 @@ class_name PetTabUI
 extends RefCounted
 ## Tab "🐾 Linh Thú (P)": chuồng linh thú, nuôi linh thú con, cho xuất chiến, phóng sinh & sổ 20 loài.
 
+## uid linh thú vừa bấm "Phóng Sinh" lần 1, chờ bấm lần 2 để xác nhận
+static var pending_release_uid: String = ""
+
 static func render(ui: Node, box: VBoxContainer) -> void:
 	var cfg: Dictionary = PetManager.cfg()
 	var head := Label.new()
@@ -92,17 +95,25 @@ static func _make_pet_card(ui: Node, p: Dictionary) -> PanelContainer:
 
 	_add_btn(ui, row1, "🏠 Cho Nghỉ" if is_active else ("🐾 Dắt Theo" if is_baby else "⚔ Xuất Chiến"), not is_active, func() -> void:
 		PetManager.set_active("" if is_active else uid))
-	_add_btn(ui, row1, "🍖 Cho Ăn (%d Vàng)" % PetManager.get_feed_gold_cost(p), false, func() -> void:
-		PetManager.feed_gold(uid))
-	_add_btn(ui, row2, "🌿 Cho Ăn Linh Thảo", false, func() -> void:
-		PetManager.feed_herb(uid))
-	_add_btn(ui, row2, "🕊 Phóng Sinh", false, func() -> void:
-		PetManager.release_pet(uid))
+	var capped := PetManager.is_feed_capped(p)
+	_add_btn(ui, row1, "🔒 Đạt Trần Cấp" if capped else "🍖 Cho Ăn (%d Vàng)" % PetManager.get_feed_gold_cost(p), false, func() -> void:
+		PetManager.feed_gold(uid), capped)
+	_add_btn(ui, row2, "🔒 Đạt Trần Cấp" if capped else "🌿 Cho Ăn Linh Thảo", false, func() -> void:
+		PetManager.feed_herb(uid), capped)
+	var confirming := pending_release_uid == uid
+	_add_btn(ui, row2, "⚠ Bấm lần nữa để thả" if confirming else "🕊 Phóng Sinh", false, func() -> void:
+		if pending_release_uid == uid:
+			pending_release_uid = ""
+			PetManager.release_pet(uid)
+		else:
+			pending_release_uid = uid
+			EventBus.toast_requested.emit("Bấm Phóng Sinh lần nữa để thả %s (không lấy lại được)." % PetManager.pet_display_name(p), Color(1.0, 0.7, 0.4)))
 	return card
 
-static func _add_btn(ui: Node, parent: Node, text: String, gold: bool, cb: Callable) -> void:
+static func _add_btn(ui: Node, parent: Node, text: String, gold: bool, cb: Callable, disabled: bool = false) -> void:
 	var b := Button.new()
 	b.text = text
+	b.disabled = disabled
 	b.custom_minimum_size = Vector2(150.0, 32.0)
 	b.add_theme_font_size_override("font_size", 13)
 	if gold:
@@ -111,6 +122,8 @@ static func _add_btn(ui: Node, parent: Node, text: String, gold: bool, cb: Calla
 		UIThemeHelper.style_button(b)
 	b.pressed.connect(func() -> void:
 		AudioManager.play_sfx("click")
+		if not text.begins_with("⚠") and not text.begins_with("🕊"):
+			pending_release_uid = ""
 		cb.call()
 		ui.call("_render_current_tab")
 	)

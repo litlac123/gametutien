@@ -4,7 +4,9 @@ extends Node
 
 const TEST_SLOT := 6
 const MINUTES := 8
-const START_LEVEL := 12
+var START_LEVEL := 12
+var inner_high := 0   # lần đếm thấy thú Cấp 22+ trong vòng 900px quanh tâm đảo
+var inner_samples := 0
 
 var deaths := 0
 var was_dead := false
@@ -13,6 +15,9 @@ var stuck := 0
 var last_te_hp := -1.0
 
 func _ready() -> void:
+	for a in OS.get_cmdline_user_args():
+		if str(a).begins_with("--lv="):
+			START_LEVEL = int(str(a).substr(5))
 	SaveManager.delete_slot(TEST_SLOT)
 	var main: Node = load("res://scenes/main/Main.tscn").instantiate()
 	add_child(main)
@@ -64,6 +69,11 @@ func _ready() -> void:
 					print("  KET: pos=%s cach tam %d target=%s pending=%s nav=%s" % [str(p.global_position.round()), int(p.global_position.distance_to(GameManager.world_node.get("safe_center"))), str((te as Node2D).global_position.round()) + " " + str(te.get("state")) + " L%d hp %d/%d" % [int(te.get("enemy_level")), int(te.get("hp")), int(te.get("max_hp"))] if te != null and is_instance_valid(te) else "-", str((pi as Node2D).global_position.round()) if pi != null and is_instance_valid(pi) else "-", str(p.get("_nav_path"))])
 					still = 0
 				last_pos = p.global_position
+				inner_samples += 1
+				var cc: Vector2 = GameManager.world_node.get("safe_center")
+				for e in get_tree().get_nodes_in_group("enemies"):
+					if is_instance_valid(e) and not bool(e.get("is_dead")) and int(e.get("enemy_level")) >= 22 and (e as Node2D).global_position.distance_to(cc) < 900.0:
+						inner_high += 1
 				last_te_hp = te_hp
 		if not GameManager.auto_combat: GameManager.toggle_auto_combat()
 		var ap := PetManager.get_active_pet()
@@ -74,6 +84,7 @@ func _ready() -> void:
 		print("%d | %d | %d | %d | %d [%s] | %s | %d | %d | %d" % [minute, PlayerManager.level, PlayerManager.total_kills, appeared,
 			PetManager.pets.size(), ", ".join(parts), PetManager.pet_display_name(ap) if not ap.is_empty() else "-",
 			int(comp.get("total_damage")) if comp != null else 0, deaths, stuck])
+	print("Bot Cap %d: trung binh %.2f thu Cap 22+ trong vong 900px quanh tam (moi giay)" % [START_LEVEL, float(inner_high) / maxf(1.0, float(inner_samples))])
 	GameManager.is_in_game = false
 	SaveManager.delete_slot(TEST_SLOT)
 	get_tree().quit(0)

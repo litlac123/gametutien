@@ -1,5 +1,14 @@
 # NHẬT KÝ PHIÊN BẢN (CHANGELOG)
 
+## [0.2.1] - 2026-12-18 — Sửa lỗi Linh Thú
+### Đã sửa
+- Cho ăn linh thú đã chạm trần cấp (Cấp người chơi + 5) và đầy EXP không còn bị trừ Vàng / Thanh Linh Thảo; nút hiện "Đạt Trần Cấp".
+- Phóng Sinh phải bấm 2 lần mới thả.
+- Đảo Linh Thú: 65% quái mới sinh ở vùng hợp cấp người chơi, thú vượt Cấp + 5 đứng yên ngoài màn hình được dọn trước; Auto không chạy đi đánh thú vượt Cấp + 3 (chỉ đánh trả khi bị tấn công ở gần).
+- Linh thú đi theo đường tìm đường của bản đồ (không xuyên nhà, rào, suối) và không đánh quái khi chủ đang ở khu an toàn.
+- Auto hút đồ rơi xa bằng tầm đứng bắn, không còn sót đồ.
+- Thêm `tests/PetBugTest.tscn` (21 hạng mục); `PetAutoPlayTest` nhận `-- --lv=8` và đếm thú Cấp 22+ gần tâm đảo.
+
 ## [0.2.0] - 2026-12-18 — Đảo Linh Thú & hệ thống Linh Thú
 ### Đã thêm
 - Bản đồ mới **Đảo Linh Thú** (Cấp 8 – 30, mở ở Bản Đồ M): hòn đảo giữa biển, quảng trường an toàn ở giữa có Linh Thú Sư, Lửa Trại và Trận Pháp. Càng ra gần bờ thú càng mạnh.

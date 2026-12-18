@@ -66,7 +66,8 @@ func _process(delta: float) -> void:
 		var dist := global_position.distance_to(p.global_position)
 		var magnet_r := 180.0 if str(payload.get("type", "")) in ["gold", "spirit_stone"] else 90.0
 		if GameManager.auto_combat:
-			magnet_r = maxf(magnet_r, 220.0)
+			# Auto đứng bắn ở ~0.82 tầm cung, hút đồ phải xa hơn tầm đó để không sót
+			magnet_r = maxf(magnet_r, maxf(220.0, float(PlayerManager.stats.get("attack_range", 380.0)) * 0.92))
 		if dist <= magnet_r:
 			global_position = global_position.move_toward(p.global_position, (260.0 + (magnet_r - dist) * 3.0) * delta)
 		if dist <= 26.0:

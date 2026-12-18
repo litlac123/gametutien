@@ -235,9 +235,22 @@ func release_pet(uid: String) -> bool:
 	pets_changed.emit()
 	return true
 
+## Linh thú trưởng thành đã chạm trần cấp (Cấp người chơi + 5) và đầy EXP thì ăn cũng không lớn thêm
+func is_feed_capped(p: Dictionary) -> bool:
+	if p.is_empty() or str(p.get("stage", "")) == "baby":
+		return false
+	var cap := PlayerManager.level + int(cfg().get("pet_level_over_player", 5))
+	return int(p.get("level", 1)) >= cap and int(p.get("exp", 0)) >= get_pet_exp_needed(int(p.get("level", 1)))
+
+func _refuse_if_capped(p: Dictionary) -> bool:
+	if not is_feed_capped(p):
+		return false
+	EventBus.toast_requested.emit("%s đã đạt trần Cấp %d (Cấp bạn + %d) và đầy EXP, cho ăn không tăng thêm. Hãy lên cấp trước!" % [pet_display_name(p), int(p.get("level", 1)), int(cfg().get("pet_level_over_player", 5))], Color(1.0, 0.75, 0.4))
+	return true
+
 func feed_gold(uid: String) -> bool:
 	var p := get_pet(uid)
-	if p.is_empty():
+	if p.is_empty() or _refuse_if_capped(p):
 		return false
 	var cost := get_feed_gold_cost(p)
 	if PlayerManager.gold < cost:
@@ -249,7 +262,7 @@ func feed_gold(uid: String) -> bool:
 
 func feed_herb(uid: String) -> bool:
 	var p := get_pet(uid)
-	if p.is_empty():
+	if p.is_empty() or _refuse_if_capped(p):
 		return false
 	if not InventoryManager.remove_stack_item("spirit_herb", 1):
 		EventBus.toast_requested.emit("Cần 1 Thanh Linh Thảo trong túi!", Color(1.0, 0.5, 0.45))

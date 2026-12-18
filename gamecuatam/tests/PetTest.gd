@@ -126,6 +126,8 @@ func _ready() -> void:
 			dummy = e
 			break
 	if dummy != null and comp != null:
+		# Ra khỏi khu an toàn (trong khu an toàn linh thú không đánh)
+		player.global_position = world.get("safe_center") + Vector2(0, 620)
 		dummy.set_physics_process(false)
 		dummy.set("max_hp", 99999999.0)
 		dummy.set("hp", 99999999.0)
