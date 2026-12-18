@@ -57,6 +57,30 @@ func _ready() -> void:
 	EventBus.boss_hp_updated.connect(_on_boss_engaged)
 	EventBus.boss_cleared.connect(_on_boss_cleared)
 
+## Thoát game: dừng 2 kênh và nhả AudioStreamGeneratorPlayback, nếu không Godot báo
+## "ObjectDB instances leaked at exit" (2 playback bị giữ tham chiếu trong biến của script).
+func _exit_tree() -> void:
+	_release_streams()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_PREDELETE:
+		_release_streams()
+
+## Gọi trước khi thoát: nhả âm thanh rồi chờ luồng âm thanh dọn xong (vài khung hình) để không rò rỉ.
+func shutdown_for_quit() -> void:
+	_release_streams()
+	for _i in range(6):
+		await get_tree().process_frame
+	await get_tree().create_timer(0.15, true, false, true).timeout
+
+func _release_streams() -> void:
+	_sfx_playback = null
+	_bgm_playback = null
+	for pl in [_sfx_player, _bgm_player]:
+		if pl != null and is_instance_valid(pl):
+			pl.stop()
+			pl.stream = null
+
 func _on_map_changed(map_id: String, _mdata: Dictionary) -> void:
 	_boss_music_hold_t = 0.0
 	if map_id == "tan_thu_thon":

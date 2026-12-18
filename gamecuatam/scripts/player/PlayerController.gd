@@ -528,23 +528,33 @@ func _spawn_arrow(pos: Vector2, dir: Vector2, spd: float, mult: float, pierce: i
 	proj.call("setup_player_arrow", dir, spd, mult, pierce, crit_flag, col, knock, big)
 
 ## Auto: trên bản đồ chia vùng theo cấp (Đảo Linh Thú) ưu tiên quái không quá Cấp người chơi + 3
+## Auto chọn mục tiêu, không chạy đi tìm kẻ địch quá mạnh:
+## - Boss vượt Cấp người chơi + 3 (mọi bản đồ)
+## - Mọi quái vượt Cấp + 3 trên bản đồ chia vùng theo cấp (Đảo Linh Thú)
+## Kẻ địch đó đang đuổi / đánh mình ở gần (< 450px) thì vẫn đánh trả.
 func _find_auto_target(max_dist: float) -> Node2D:
 	var mdata := DataManager.get_map_data(GameManager.current_map_id)
-	if not bool(mdata.get("zone_by_level", false)):
-		return _find_nearest_enemy(max_dist)
+	var zoned := bool(mdata.get("zone_by_level", false))
 	var best: Node2D = null
 	var bd := max_dist
 	for e in get_tree().get_nodes_in_group("enemies"):
 		if e == null or not is_instance_valid(e) or bool(e.get("is_dead")):
 			continue
-		var d := global_position.distance_to((e as Node2D).global_position)
-		# Thú vượt Cấp + 3: chỉ đánh trả khi nó đang tấn công mình ở gần, không chạy đi tìm
-		if int(e.get("enemy_level")) > PlayerManager.level + 3 and not (int(e.get("state")) == 4 and d < 450.0):
+		var en := e as Node2D
+		if max_dist > 1000.0 and _unreachable_t > 0.0 and en == _unreachable_enemy:
 			continue
+		var d := global_position.distance_to(en.global_position)
+		var over := int(e.get("enemy_level")) > PlayerManager.level + 3
+		if over and (zoned or bool(e.get("is_boss"))):
+			var engaging := int(e.get("state")) in [3, 4] and d < 450.0
+			if not engaging:
+				continue
 		if d < bd:
 			bd = d
-			best = e
-	return best if best != null else _find_nearest_enemy(420.0)
+			best = en
+	if best == null and zoned:
+		return _find_nearest_enemy(420.0)
+	return best
 
 func _find_nearest_enemy(max_dist: float) -> Node2D:
 	var best: Node2D = null

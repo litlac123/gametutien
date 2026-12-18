@@ -45,7 +45,7 @@ func _ready() -> void:
 	var house_Blocked: bool = not bool(GameManager.world_node.call("is_world_pos_walkable", Vector2(1700 - 380, 1700 + 133)))
 	_check(house_Blocked, "Thân nhà gỗ có vật cản chặn đi xuyên tường")
 
-	var path_around: PackedVector2Array = GameManager.world_node.call("find_world_path", Vector2(1700, 1700), Vector2(1700 - 380, 1700 + 30))
+	var path_around: PackedVector2Array = GameManager.world_node.call("find_world_path", Vector2(1700 - 380, 1700 + 30), Vector2(1700 - 380, 1700 + 250))
 	_check(path_around.size() >= 2, "AStarGrid2D tìm đường lách quanh nhà gỗ (%d điểm)" % path_around.size())
 
 	var kn: Node2D = GameManager.world_node.call("spawn_fortuitous_encounter", Vector2(1700, 1520))
@@ -164,7 +164,8 @@ func _ready() -> void:
 		await _frames(15)
 		_check(get_tree().get_nodes_in_group("enemies").size() > 0, "Quái sinh ra tại %s" % mid)
 		if mid == "rung_truc":
-			var river_blocked: bool = not bool(GameManager.world_node.call("is_world_pos_walkable", Vector2(1600, 2060)))
+			var stream_y: float = float(GameManager.world_node.call("_forest_stream_y", 1600.0))
+			var river_blocked: bool = not bool(GameManager.world_node.call("is_world_pos_walkable", Vector2(1600, stream_y)))
 			_check(river_blocked, "Lòng suối Rừng Trúc chặn lội xuyên nước")
 			var bridge_path: PackedVector2Array = GameManager.world_node.call("find_world_path", Vector2(1600, 1880), Vector2(1550, 2240))
 			_check(bridge_path.size() >= 2, "AStarGrid2D tự tìm đường vòng qua Cầu Gỗ bắc qua suối (%d điểm)" % bridge_path.size())
@@ -201,9 +202,11 @@ func _ready() -> void:
 	print("")
 	if _fails.is_empty():
 		print("=== SMOKE TEST PASSED: TAT CA HANG MUC DAT ===")
+		await AudioManager.shutdown_for_quit()
 		get_tree().quit(0)
 	else:
 		print("=== SMOKE TEST FAILED: %d HANG MUC ===" % _fails.size())
 		for m in _fails:
 			print("   - ", m)
+		await AudioManager.shutdown_for_quit()
 		get_tree().quit(1)
