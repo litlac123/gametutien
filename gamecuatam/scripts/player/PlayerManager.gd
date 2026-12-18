@@ -281,6 +281,45 @@ func upgrade_skill(skill_id: String) -> bool:
 	EventBus.skills_changed.emit()
 	return true
 
+## Còn kỹ năng nào đã đủ cấp mở mà chưa đạt cấp tối đa không
+func has_upgradable_skill() -> bool:
+	return not _upgradable_skill_ids().is_empty()
+
+func _upgradable_skill_ids() -> Array:
+	var max_lv := int(DataManager.skills_cfg.get("max_skill_level", 10))
+	var out: Array = []
+	for sk in DataManager.skills_cfg.get("skills", {}).values():
+		var sid := str(sk.get("id", ""))
+		if level >= int(sk.get("unlock_level", 1)) and int(skill_levels.get(sid, 0)) < max_lv:
+			out.append(sid)
+	return out
+
+## Auto: cộng điểm kỹ năng, ưu tiên kỹ năng đang thấp cấp nhất (mở khóa kỹ năng mới trước). Trả về số điểm đã cộng.
+func auto_spend_skill_points() -> int:
+	var spent := 0
+	while skill_points > 0:
+		var ids := _upgradable_skill_ids()
+		if ids.is_empty():
+			break
+		ids.sort_custom(func(a: String, b: String) -> bool:
+			return int(skill_levels.get(a, 0)) < int(skill_levels.get(b, 0))
+		)
+		if not upgrade_skill(str(ids[0])):
+			break
+		spent += 1
+	return spent
+
+## Auto: cộng điểm tiềm năng theo tỉ lệ Thân Pháp 2 : Sức Mạnh 1 : Thể Phách 1. Trả về số điểm đã cộng.
+func auto_allocate_stats() -> int:
+	var order := ["agi", "str", "agi", "vit"]
+	var spent := 0
+	while stat_points > 0:
+		var key: String = order[(int(allocated_stats.get("agi", 0)) + int(allocated_stats.get("str", 0)) + int(allocated_stats.get("vit", 0)) + int(allocated_stats.get("spi", 0))) % order.size()]
+		if not allocate_stat(key, 1):
+			break
+		spent += 1
+	return spent
+
 func get_realm_display_name() -> String:
 	var realms: Array = DataManager.realms_cfg.get("realms", [])
 	if realms.is_empty():
