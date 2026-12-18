@@ -537,13 +537,14 @@ func _find_auto_target(max_dist: float) -> Node2D:
 	for e in get_tree().get_nodes_in_group("enemies"):
 		if e == null or not is_instance_valid(e) or bool(e.get("is_dead")):
 			continue
-		if int(e.get("enemy_level")) > PlayerManager.level + 3 and e.get("state") != 4:
-			continue
 		var d := global_position.distance_to((e as Node2D).global_position)
+		# Thú vượt Cấp + 3: chỉ đánh trả khi nó đang tấn công mình ở gần, không chạy đi tìm
+		if int(e.get("enemy_level")) > PlayerManager.level + 3 and not (int(e.get("state")) == 4 and d < 450.0):
+			continue
 		if d < bd:
 			bd = d
 			best = e
-	return best if best != null else _find_nearest_enemy(max_dist)
+	return best if best != null else _find_nearest_enemy(420.0)
 
 func _find_nearest_enemy(max_dist: float) -> Node2D:
 	var best: Node2D = null

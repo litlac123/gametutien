@@ -18,6 +18,8 @@ var _beam_to: Vector2 = Vector2.ZERO
 var _beam_col: Color = Color.WHITE
 var _facing_left: bool = false
 var _moving: bool = false
+var _nav_t: float = 0.0
+var _nav_step: Vector2 = Vector2.ZERO
 
 ## Tổng sát thương đã gây ra (để kiểm thử)
 var total_damage: float = 0.0
@@ -71,7 +73,7 @@ func _process(delta: float) -> void:
 		global_position = player.global_position + Vector2(-60.0, 30.0)
 		_target = null
 
-	if is_adult and PlayerManager.hp > 0.0:
+	if is_adult and PlayerManager.hp > 0.0 and not _player_in_safe_zone(player):
 		_pick_target(player)
 	else:
 		_target = null
@@ -95,11 +97,28 @@ func _process(delta: float) -> void:
 	_moving = diff.length() > (rng * 0.85 if _target != null else 22.0)
 	if _moving:
 		var spd := FOLLOW_SPEED * (1.35 if diff.length() > 300.0 else 1.0)
+		# Đi theo đường A* của bản đồ để không xuyên nhà, rào, suối
+		var world := GameManager.world_node
+		_nav_t -= delta
+		if world != null and world.has_method("get_next_path_step"):
+			if _nav_t <= 0.0 or _nav_step.distance_to(global_position) <= 14.0:
+				_nav_t = 0.3
+				_nav_step = world.call("get_next_path_step", global_position, goal)
+			var sd := _nav_step - global_position
+			if sd.length_squared() > 4.0:
+				diff = sd
 		global_position += diff.normalized() * minf(spd * delta, diff.length())
 		if absf(diff.x) > 2.0:
 			_facing_left = diff.x < 0.0
 	_update_visual()
 	queue_redraw()
+
+func _player_in_safe_zone(player: Node2D) -> bool:
+	var world := GameManager.world_node
+	if world == null:
+		return false
+	var sr := float(world.get("safe_radius"))
+	return sr > 0.0 and player.global_position.distance_to(world.get("safe_center")) < sr + 40.0
 
 func _pick_target(player: Node2D) -> void:
 	if _target != null and (not is_instance_valid(_target) or bool(_target.get("is_dead")) or _target.global_position.distance_to(player.global_position) > ENGAGE_RADIUS * 1.6):
