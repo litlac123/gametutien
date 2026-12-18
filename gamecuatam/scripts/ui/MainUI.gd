@@ -22,12 +22,13 @@ const STAT_LABELS: Dictionary = {
 	"evasion": "Né tránh"
 }
 
-const TAB_ORDER: Array[String] = ["char", "forge", "skills", "cultivation", "quests", "shop", "map", "system"]
+const TAB_ORDER: Array[String] = ["char", "forge", "skills", "cultivation", "pets", "quests", "shop", "map", "system"]
 const TAB_TITLES: Dictionary = {
 	"char": "🎒 Nhân Vật & Túi Đồ (I)",
 	"forge": "🔨 Cường Hóa & Ngọc (G)",
 	"skills": "⚡ Kỹ Năng (K)",
 	"cultivation": "☯ Tu Luyện (U)",
+	"pets": "🐾 Linh Thú (P)",
 	"quests": "📜 Nhiệm Vụ (J)",
 	"shop": "🏪 Thương Hội (B)",
 	"map": "🗺 Bản Đồ (M)",
@@ -175,6 +176,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 			KEY_U:
 				_toggle_tab("cultivation")
+				get_viewport().set_input_as_handled()
+			KEY_P:
+				_toggle_tab("pets")
 				get_viewport().set_input_as_handled()
 			KEY_J:
 				_toggle_tab("quests")
@@ -952,6 +956,7 @@ func _build_hud() -> void:
 		["forge", "🔨 Lò Rèn (G)"],
 		["skills", "⚡ Kỹ Năng (K)"],
 		["cultivation", "☯ Tu Luyện (U)"],
+		["pets", "🐾 Linh Thú (P)"],
 		["quests", "📜 Nhiệm Vụ (J)"],
 		["shop", "🏪 Thương Hội (B)"],
 		["map", "🗺 Bản Đồ (M)"],
@@ -1350,6 +1355,8 @@ func _render_current_tab() -> void:
 			_render_tab_skills()
 		"cultivation":
 			_render_tab_cultivation()
+		"pets":
+			PetTabUI.render(self, _modal_content_vbox)
 		"quests":
 			_render_tab_quests()
 		"shop":
@@ -2863,6 +2870,7 @@ func _on_npc_interacted(npc_data: Dictionary) -> void:
 				"open_forge": open_window("forge")
 				"open_skills": open_window("skills")
 				"open_quests": open_window("quests")
+				"open_pets": open_window("pets")
 				"heal_player":
 					PlayerManager.heal_full()
 					AudioManager.play_sfx("potion")

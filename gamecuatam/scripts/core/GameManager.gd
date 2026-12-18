@@ -35,6 +35,7 @@ func run_auto_upkeep() -> void:
 	var st := PlayerManager.auto_allocate_stats()
 	if st > 0:
 		EventBus.combat_log_added.emit("[color=#ffd866]Auto: đã cộng %d điểm tiềm năng[/color]" % st)
+	PetManager.auto_upkeep()
 	for qid in QuestManager.active_quests.keys():
 		if bool(QuestManager.active_quests[qid].get("completed", false)):
 			var qname := str(QuestManager.get_quest_def(qid).get("name", qid))
@@ -53,6 +54,7 @@ func start_new_game(slot: int, hero_name: String, cls_id: String) -> void:
 	InventoryManager.init_starter_items()
 	EquipmentManager.init_starter_equipment(cls_id)
 	QuestManager.init_starter_quests()
+	PetManager.reset()
 	PlayerManager.recalculate_stats()
 	PlayerManager.heal_full()
 	current_map_id = "tan_thu_thon"

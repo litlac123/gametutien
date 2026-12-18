@@ -25,7 +25,7 @@ Thư mục dự án đã tích hợp sẵn bộ chạy chính thức **Godot Eng
 - **Phím `Q` / `E`:** Sử dụng *Hồi Huyết Đan* (HP) / *Tụ Khí Đan* (MP).
 - **Phím `T`:** Bật / Tắt **Tự Động Cày Cuốc (Auto)** (tự tìm quái, tự dùng kỹ năng, tự uống thuốc).
 - **Phím `F`:** Tương tác nhanh với NPC hoặc vật thể gần nhất.
-- **Phím tắt 8 cửa sổ:** `I` / `C` (Túi Đồ & 9 Ô Trang Bị) · `G` (Cường Hóa & Ngọc) · `K` (Kỹ Năng) · `U` (Tu Luyện Cảnh Giới/Kinh Mạch/Tâm Pháp) · `J` (Nhiệm Vụ) · `B` (Thương Hội) · `M` (Bản Đồ) · `ESC` (Hệ Thống & Lưu Game).
+- **Phím tắt 8 cửa sổ:** `I` / `C` (Túi Đồ & 9 Ô Trang Bị) · `G` (Cường Hóa & Ngọc) · `K` (Kỹ Năng) · `U` (Tu Luyện Cảnh Giới/Kinh Mạch/Tâm Pháp) · `P` (Linh Thú) · `J` (Nhiệm Vụ) · `B` (Thương Hội) · `M` (Bản Đồ) · `ESC` (Hệ Thống & Lưu Game).
 
 ---
 

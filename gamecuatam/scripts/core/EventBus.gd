@@ -16,6 +16,7 @@ signal map_changed(map_id: String, map_data: Dictionary)
 signal auto_mode_toggled(enabled: bool)
 
 signal monster_killed(monster_id: String, is_boss: bool, map_id: String)
+signal monster_died_at(monster_id: String, world_pos: Vector2, level: int, is_elite: bool, exp_reward: int)
 signal boss_spawned(boss_node: Node)
 signal boss_hp_updated(boss_name: String, boss_lv: int, hp: float, max_hp: float)
 signal boss_cleared()

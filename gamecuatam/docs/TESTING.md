@@ -19,6 +19,14 @@ Chạy lệnh kiểm thử tự động không giao diện:
 - Mở đủ 8 phân hệ cửa sổ RPG + hộp thoại NPC Làng Kiếm Hiệp; dịch chuyển qua lại đủ 3 bản đồ (*Tân Thủ Thôn*, *Rừng Trúc Linh Khí*, *Sơn Cốc – Hang Động Linh Thạch*); bật/tắt Auto cày cuốc.
 - Lưu game JSON (`user://saves/slot_X.json`), tạo bản sao lưu `.bak`, tải lại đúng tiến trình và tự động khôi phục từ `.bak` khi file lưu chính bị hỏng.
 
+## 2b. Kiểm Thử Đảo Linh Thú
+```powershell
+.\engine\Godot_v4.4-stable_win64_console.exe --headless --path . res://tests/PetTest.tscn
+.\engine\Godot_v4.4-stable_win64_console.exe --headless --fixed-fps 60 --path . res://tests/PetAutoPlayTest.tscn
+```
+- `PetTest`: 36 hạng mục (vào đảo, quái chia vùng theo cấp, bắt con/trưởng thành, bắt hụt, linh thú đánh quái, nuôi lớn, lưu/tải, tab Linh Thú, phóng sinh).
+- `PetAutoPlayTest`: bot Cấp 12 bật Auto 8 phút trên đảo, in mỗi phút số quái hạ, linh thú xuất hiện, chuồng, sát thương linh thú, số lần chết và kẹt.
+
 ## 3. Ảnh Chụp Màn Hình Thực Tế (`docs/screenshots/`)
 - `01_main_menu.png`: Màn hình chính (3 Ô Lưu & Khởi Tạo Nhân Vật).
 - `02_village_hud.png`: Nội thành Tân Thủ Thôn với Trận Pháp Bát Quái, 7 NPC & HUD đầy đủ.
@@ -26,3 +34,5 @@ Chạy lệnh kiểm thử tự động không giao diện:
 - `04_inventory_window.png`: Cửa sổ Nhân Vật, 10 chỉ số, 9 ô trang bị & Túi đồ.
 - `05_bamboo_forest.png`: Bản đồ Rừng Trúc Linh Khí (suối trong, rừng trúc, Bia Đá Cổ).
 - `06_crystal_cave.png`: Bản đồ Sơn Cốc – Hang Động Linh Thạch (tinh thể phát sáng, Lửa Trại, Trận Pháp).
+- `10_dao_linh_thu.png`: Đảo Linh Thú, linh thú xuất chiến đi theo và 2 linh thú chờ thu phục.
+- `11_linh_thu_tab.png`: Tab Linh Thú (P): chuồng, nuôi linh thú con, xuất chiến, sổ 20 loài.

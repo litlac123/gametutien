@@ -24,6 +24,7 @@ var attack_cd_max: float = 1.3
 var drop_table_id: String = "newbie_wildlife"
 var ranged_color_hex: String = ""
 var body_radius: float = 24.0
+var base_tint: Color = Color.WHITE
 
 var home_pos: Vector2 = Vector2.ZERO
 var safe_center: Vector2 = Vector2.ZERO
@@ -74,6 +75,7 @@ func setup_monster(mon_id: String, spawn_pos: Vector2, elite_flag: bool, map_saf
 	ranged_color_hex = str(d.get("ranged_color", ""))
 	_draw_h = float(d.get("draw_height", 54.0)) * (1.22 if is_elite else 1.0)
 	body_radius = clampf(_draw_h * 0.36, 18.0, 44.0)
+	base_tint = Color.from_string(str(d.get("tint", "#ffffff")), Color.WHITE)
 	_build_nodes(str(d.get("sprite", "")))
 
 func setup_boss(boss_id: String, spawn_pos: Vector2, map_safe_center: Vector2, map_safe_r: float) -> void:
@@ -351,6 +353,8 @@ func _die() -> void:
 	PlayerManager.add_exp(exp_reward)
 	DropManager.roll_and_spawn_drops(drop_table_id, enemy_level, global_position, get_parent())
 	EventBus.monster_killed.emit(enemy_id, is_boss, GameManager.current_map_id)
+	if not is_boss:
+		EventBus.monster_died_at.emit(enemy_id, global_position, enemy_level, is_elite, exp_reward)
 
 func _update_visuals() -> void:
 	if _sprite == null or _sprite.texture == null:
@@ -360,7 +364,7 @@ func _update_visuals() -> void:
 	elif GameManager.player_node != null and state in [State.ATTACK, State.DETECT]:
 		_sprite.flip_h = GameManager.player_node.global_position.x < global_position.x
 
-	_sprite.modulate = Color(2.2, 1.9, 1.8) if _flash_t > 0.0 else Color.WHITE
+	_sprite.modulate = Color(2.2, 1.9, 1.8) if _flash_t > 0.0 else base_tint
 	var base_sc := _draw_h / maxf(1.0, float(_sprite.texture.get_height()))
 	var moving := velocity.length_squared() > 25.0
 

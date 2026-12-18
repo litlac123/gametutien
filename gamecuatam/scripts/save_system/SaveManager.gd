@@ -34,7 +34,8 @@ func save_current_game() -> bool:
 		"player": PlayerManager.serialize(),
 		"inventory": InventoryManager.serialize(),
 		"equipment": EquipmentManager.serialize(),
-		"quests": QuestManager.serialize()
+		"quests": QuestManager.serialize(),
+		"pets": PetManager.serialize()
 	}
 	var path := get_slot_path(current_slot)
 	# Tạo bản sao lưu .bak trước khi ghi đè
@@ -62,6 +63,7 @@ func load_slot(slot: int) -> bool:
 	InventoryManager.deserialize(data.get("inventory", {}))
 	EquipmentManager.deserialize(data.get("equipment", {}))
 	QuestManager.deserialize(data.get("quests", {}))
+	PetManager.deserialize(data.get("pets", {}))
 	PlayerManager.recalculate_stats()
 	return true
 

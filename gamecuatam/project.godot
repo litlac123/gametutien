@@ -23,6 +23,7 @@ CombatManager="*res://scripts/combat/CombatManager.gd"
 DropManager="*res://scripts/inventory/DropManager.gd"
 QuestManager="*res://scripts/quests/QuestManager.gd"
 SaveManager="*res://scripts/save_system/SaveManager.gd"
+PetManager="*res://scripts/pets/PetManager.gd"
 GameManager="*res://scripts/core/GameManager.gd"
 
 [display]

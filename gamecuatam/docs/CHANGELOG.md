@@ -1,5 +1,15 @@
 # NHẬT KÝ PHIÊN BẢN (CHANGELOG)
 
+## [0.2.0] - 2026-12-18 — Đảo Linh Thú & hệ thống Linh Thú
+### Đã thêm
+- Bản đồ mới **Đảo Linh Thú** (Cấp 8 – 30, mở ở Bản Đồ M): hòn đảo giữa biển, quảng trường an toàn ở giữa có Linh Thú Sư, Lửa Trại và Trận Pháp. Càng ra gần bờ thú càng mạnh.
+- **20 loài linh thú** chia 4 phẩm: Phàm Thú, Linh Thú, Huyền Thú, Thần Thú (dữ liệu ở `data/pets/pets.json`).
+- Hạ linh thú hoang có tỷ lệ xuất hiện **linh thú trưởng thành** (3%, bắt được 60%) hoặc **linh thú con** (6%, bắt chắc chắn). Phẩm càng cao càng hiếm, Tinh Anh gấp đôi. Bấm vào để thu phục, sau 45 giây thì nó bỏ đi.
+- **Chuồng Linh Thú (P)**: tối đa 12 con. Linh thú con lớn dần khi đánh quái (+3 khi dắt theo, +1 khi ở chuồng) hoặc cho ăn bằng Vàng / Thanh Linh Thảo; đủ 100 điểm thì trưởng thành, tư chất cao hơn con bắt sẵn.
+- Linh thú trưởng thành **xuất chiến**: đi theo và tự đánh quái quanh người chơi, nhận EXP để lên cấp (tối đa Cấp người chơi + 5). Phóng sinh nhận Linh Thạch. Sổ 20 loài ghi các loài đã bắt.
+- Auto (T) tự chạy tới bắt linh thú vừa xuất hiện, tự cho con mạnh nhất xuất chiến; trên đảo ưu tiên đánh thú không quá Cấp + 3.
+- Kiểm thử `tests/PetTest.tscn`, bot chơi thử `tests/PetAutoPlayTest.tscn`, chụp ảnh `tests/PetScreenshot.tscn`.
+
 ## [0.1.0] - 2026-12-16 — Bản Kết Hợp `lamgame` + `HUYỀN GIỚI – TU TIÊN KÝ` (Godot 4.4 MVP)
 ### Đã thêm
 - Khởi tạo dự án Godot 4.4 hoàn chỉnh tại `gamecuatam/` với kiến trúc 11 Autoload tách biệt và dữ liệu thuần JSON trong `data/`.
