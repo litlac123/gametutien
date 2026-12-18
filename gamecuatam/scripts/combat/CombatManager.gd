@@ -33,6 +33,10 @@ func deal_player_damage_to_enemy(enemy: Node2D, mult: float, force_crit: bool = 
 	if is_crit:
 		raw *= float(st.get("crit_dmg", 165.0)) / 100.0
 	var mitigation := enemy_def / (enemy_def + 90.0 + float(PlayerManager.level) * 8.0)
+	# Đánh quái/boss cao cấp hơn mình: mỗi cấp chênh lệch giảm 12% sát thương (tối đa còn 40%)
+	var gap := enemy_lv - PlayerManager.level
+	if gap > 0:
+		raw *= maxf(0.4, 1.0 - 0.12 * float(gap))
 	var final_dmg := maxf(1.0, round(raw * (1.0 - mitigation)))
 
 	enemy.call("take_damage", final_dmg, knock_dir * knock_force)
@@ -56,7 +60,10 @@ func deal_enemy_damage_to_player(raw_atk: float, enemy_lv: int) -> void:
 
 	var p_def := float(PlayerManager.stats.get("def", 6.0))
 	var dr := clampf(p_def / (p_def + 55.0 + float(enemy_lv) * 7.0), 0.0, 0.75)
-	var dmg := maxf(1.0, round(raw_atk * (1.0 - dr) * randf_range(0.92, 1.08)))
+	# Quái/boss cao cấp hơn người chơi đánh đau hơn: +8% mỗi cấp chênh lệch (tối đa +60%)
+	var lv_gap := enemy_lv - PlayerManager.level
+	var gap_mult := 1.0 + clampf(0.08 * float(lv_gap), 0.0, 0.6)
+	var dmg := maxf(1.0, round(raw_atk * gap_mult * (1.0 - dr) * randf_range(0.92, 1.08)))
 	PlayerManager.hp = maxf(0.0, PlayerManager.hp - dmg)
 	EventBus.player_vitals_changed.emit(PlayerManager.hp, float(PlayerManager.stats["max_hp"]), PlayerManager.mp, float(PlayerManager.stats["max_mp"]))
 	spawn_floating_text(GameManager.player_node.global_position + Vector2(randf_range(-10.0, 10.0), -68.0), "-%d" % int(dmg), Color(1.0, 0.35, 0.38), false)

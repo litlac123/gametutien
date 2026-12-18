@@ -32,6 +32,7 @@ func run_auto_upkeep() -> void:
 	var sk := PlayerManager.auto_spend_skill_points()
 	if sk > 0:
 		EventBus.combat_log_added.emit("[color=#ffd866]Auto: đã cộng %d điểm kỹ năng[/color]" % sk)
+	EquipmentManager.auto_equip_best()
 	var st := PlayerManager.auto_allocate_stats()
 	if st > 0:
 		EventBus.combat_log_added.emit("[color=#ffd866]Auto: đã cộng %d điểm tiềm năng[/color]" % st)

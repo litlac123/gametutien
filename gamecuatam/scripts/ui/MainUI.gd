@@ -2598,6 +2598,9 @@ func _render_tab_shop() -> void:
 	ch_btn.pressed.connect(func() -> void:
 		if PlayerManager.gold < chest_cost:
 			return
+		if InventoryManager.equipment_bag.size() >= InventoryManager.max_bag_slots:
+			show_toast("Túi trang bị đã đầy! Hãy bán bớt đồ trước khi mở Bảo Rương.", Color(1.0, 0.45, 0.45))
+			return
 		var rar := EquipmentManager.roll_rarity(1, 1.55)
 		var item := EquipmentManager.generate_equipment(PlayerManager.level, rar)
 		if InventoryManager.add_equipment(item):
