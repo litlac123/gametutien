@@ -79,6 +79,7 @@ var _toast_timer: float = 0.0
 var _map_title_lbl: Label
 var _sound_btn: Button
 var _quest_tracker_vbox: VBoxContainer
+var _quest_fold_btn: Button
 var _combat_log_rtl: RichTextLabel
 var _log_lines: Array[String] = []
 
@@ -363,7 +364,7 @@ func refresh_main_menu() -> void:
 			info_lbl.text = "📍 %s   |   💰 %d Vàng   |   💎 %d Linh Thạch" % [
 				str(m_data.get("name", "Tân Thủ Thôn")), int(p.get("gold", 0)), int(p.get("spirit_stones", 0))
 			]
-			info_lbl.add_theme_font_size_override("font_size", 12)
+			info_lbl.add_theme_font_size_override("font_size", 13)
 			info_lbl.add_theme_color_override("font_color", Color(0.80, 0.86, 0.94))
 			vb.add_child(info_lbl)
 
@@ -459,7 +460,7 @@ func refresh_main_menu() -> void:
 		var desc_lbl := Label.new()
 		desc_lbl.text = str(cdef.get("desc", ""))
 		desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		desc_lbl.add_theme_font_size_override("font_size", 12)
+		desc_lbl.add_theme_font_size_override("font_size", 13)
 		desc_lbl.add_theme_color_override("font_color", Color(0.84, 0.86, 0.92))
 		info_vb.add_child(desc_lbl)
 
@@ -515,13 +516,13 @@ func _build_hud() -> void:
 
 	_realm_lbl = Label.new()
 	_realm_lbl.text = "☯ Luyện Khí · Tầng 1"
-	_realm_lbl.add_theme_font_size_override("font_size", 13)
+	_realm_lbl.add_theme_font_size_override("font_size", 14)
 	_realm_lbl.add_theme_color_override("font_color", Color(0.45, 0.98, 0.84))
 	meta_vb.add_child(_realm_lbl)
 
 	_power_lbl = Label.new()
 	_power_lbl.text = "⚜ Chiến Lực: 120"
-	_power_lbl.add_theme_font_size_override("font_size", 12)
+	_power_lbl.add_theme_font_size_override("font_size", 13)
 	_power_lbl.add_theme_color_override("font_color", Color(1.0, 0.78, 0.42))
 	meta_vb.add_child(_power_lbl)
 
@@ -536,7 +537,7 @@ func _build_hud() -> void:
 	_hp_lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_hp_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hp_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_hp_lbl.add_theme_font_size_override("font_size", 11)
+	_hp_lbl.add_theme_font_size_override("font_size", 13)
 	hp_wrap.add_child(_hp_lbl)
 
 	# Thanh MP
@@ -550,7 +551,7 @@ func _build_hud() -> void:
 	_mp_lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_mp_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_mp_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_mp_lbl.add_theme_font_size_override("font_size", 11)
+	_mp_lbl.add_theme_font_size_override("font_size", 13)
 	mp_wrap.add_child(_mp_lbl)
 
 	var cur_hb := HBoxContainer.new()
@@ -559,7 +560,7 @@ func _build_hud() -> void:
 	cur_hb.add_child(UIThemeHelper.make_inline_icon(DataManager.get_item_icon("gold"), 20.0))
 	_gold_lbl = Label.new()
 	_gold_lbl.text = "200 Vàng"
-	_gold_lbl.add_theme_font_size_override("font_size", 13)
+	_gold_lbl.add_theme_font_size_override("font_size", 14)
 	_gold_lbl.add_theme_color_override("font_color", Color(1.0, 0.90, 0.50))
 	cur_hb.add_child(_gold_lbl)
 
@@ -571,14 +572,14 @@ func _build_hud() -> void:
 	_stone_lbl = Label.new()
 	_stone_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_stone_lbl.text = "30 Linh Thạch"
-	_stone_lbl.add_theme_font_size_override("font_size", 13)
+	_stone_lbl.add_theme_font_size_override("font_size", 14)
 	_stone_lbl.add_theme_color_override("font_color", Color(0.48, 0.98, 0.88))
 	cur_hb.add_child(_stone_lbl)
 
 	_unspent_btn = Button.new()
 	_unspent_btn.text = "+Điểm!"
 	_unspent_btn.visible = false
-	_unspent_btn.add_theme_font_size_override("font_size", 11)
+	_unspent_btn.add_theme_font_size_override("font_size", 13)
 	UIThemeHelper.style_gold_button(_unspent_btn)
 	_unspent_btn.pressed.connect(func() -> void:
 		if PlayerManager.stat_points > 0:
@@ -625,7 +626,7 @@ func _build_hud() -> void:
 	_boss_hp_lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_boss_hp_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_boss_hp_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_boss_hp_lbl.add_theme_font_size_override("font_size", 11)
+	_boss_hp_lbl.add_theme_font_size_override("font_size", 13)
 	boss_bar_wrap.add_child(_boss_hp_lbl)
 
 	_banner_panel = PanelContainer.new()
@@ -648,7 +649,7 @@ func _build_hud() -> void:
 	ban_vb.add_child(_banner_title_lbl)
 	_banner_sub_lbl = Label.new()
 	_banner_sub_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_banner_sub_lbl.add_theme_font_size_override("font_size", 12)
+	_banner_sub_lbl.add_theme_font_size_override("font_size", 13)
 	_banner_sub_lbl.add_theme_color_override("font_color", Color(0.88, 0.92, 0.96))
 	ban_vb.add_child(_banner_sub_lbl)
 
@@ -665,7 +666,7 @@ func _build_hud() -> void:
 
 	_toast_lbl = Label.new()
 	_toast_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_toast_lbl.add_theme_font_size_override("font_size", 13)
+	_toast_lbl.add_theme_font_size_override("font_size", 14)
 	_toast_panel.add_child(_toast_lbl)
 
 	# --- GÓC TRÊN PHẢI: MINIMAP & NÚT VỀ THÔN / ÂM THANH ---
@@ -687,7 +688,7 @@ func _build_hud() -> void:
 	_map_title_lbl.text = "Tân Thủ Thôn"
 	_map_title_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_map_title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_map_title_lbl.add_theme_font_size_override("font_size", 12)
+	_map_title_lbl.add_theme_font_size_override("font_size", 13)
 	_map_title_lbl.add_theme_color_override("font_color", Color(0.52, 1.0, 0.84))
 	tr_vb.add_child(_map_title_lbl)
 
@@ -704,7 +705,7 @@ func _build_hud() -> void:
 	var town_btn := Button.new()
 	town_btn.text = "🏮 Về Thôn"
 	town_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	town_btn.add_theme_font_size_override("font_size", 11)
+	town_btn.add_theme_font_size_override("font_size", 13)
 	UIThemeHelper.style_button(town_btn)
 	town_btn.pressed.connect(func() -> void:
 		AudioManager.play_sfx("click")
@@ -715,7 +716,7 @@ func _build_hud() -> void:
 	_sound_btn = Button.new()
 	_sound_btn.text = "🔊"
 	_sound_btn.tooltip_text = "Bật / Tắt Âm Thanh"
-	_sound_btn.add_theme_font_size_override("font_size", 12)
+	_sound_btn.add_theme_font_size_override("font_size", 13)
 	UIThemeHelper.style_button(_sound_btn)
 	_sound_btn.pressed.connect(func() -> void:
 		var on := AudioManager.toggle_sound()
@@ -743,13 +744,13 @@ func _build_hud() -> void:
 	var qt_lbl := Label.new()
 	qt_lbl.text = "📜 NHIỆM VỤ"
 	qt_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	qt_lbl.add_theme_font_size_override("font_size", 13)
+	qt_lbl.add_theme_font_size_override("font_size", 14)
 	qt_lbl.add_theme_color_override("font_color", Color(1.0, 0.86, 0.45))
 	qt_hdr_hb.add_child(qt_lbl)
 
 	var qt_open_btn := Button.new()
 	qt_open_btn.text = "Mở (J)"
-	qt_open_btn.add_theme_font_size_override("font_size", 11)
+	qt_open_btn.add_theme_font_size_override("font_size", 13)
 	UIThemeHelper.style_button(qt_open_btn)
 	qt_open_btn.pressed.connect(func() -> void: open_window("quests"))
 	qt_hdr_hb.add_child(qt_open_btn)
@@ -757,6 +758,20 @@ func _build_hud() -> void:
 	var qt_scroll := ScrollContainer.new()
 	qt_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	qt_outer.add_child(qt_scroll)
+
+	# Nút thu gọn / mở rộng khung nhiệm vụ để không che bản đồ
+	var qt_fold_btn := Button.new()
+	qt_fold_btn.text = "▲ Thu gọn"
+	qt_fold_btn.add_theme_font_size_override("font_size", 13)
+	UIThemeHelper.style_button(qt_fold_btn)
+	qt_fold_btn.pressed.connect(func() -> void:
+		AudioManager.play_sfx("click")
+		qt_scroll.visible = not qt_scroll.visible
+		qt_fold_btn.text = "▲ Thu gọn" if qt_scroll.visible else "▼ Mở rộng"
+		qt_panel.offset_bottom = 480.0 if qt_scroll.visible else 274.0 + 44.0
+	)
+	qt_hdr_hb.add_child(qt_fold_btn)
+	_quest_fold_btn = qt_fold_btn
 
 	_quest_tracker_vbox = VBoxContainer.new()
 	_quest_tracker_vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -786,7 +801,7 @@ func _build_hud() -> void:
 
 	var hint_lbl := Label.new()
 	hint_lbl.text = "Chuột Trái: Đi/Bắn/NPC · Phải/1-4: Kỹ năng · Q/E: Đan · T: Auto"
-	hint_lbl.add_theme_font_size_override("font_size", 10)
+	hint_lbl.add_theme_font_size_override("font_size", 12)
 	hint_lbl.add_theme_color_override("font_color", Color(0.68, 0.82, 0.78))
 	log_vb.add_child(hint_lbl)
 
@@ -855,7 +870,7 @@ func _build_hud() -> void:
 		var hk_lbl := Label.new()
 		hk_lbl.text = "[%d]" % (idx + 1)
 		hk_lbl.position = Vector2(5.0, 2.0)
-		hk_lbl.add_theme_font_size_override("font_size", 10)
+		hk_lbl.add_theme_font_size_override("font_size", 12)
 		hk_lbl.add_theme_color_override("font_color", Color(1.0, 0.94, 0.68))
 		hk_lbl.add_theme_color_override("font_outline_color", Color(0.02, 0.02, 0.05, 0.98))
 		hk_lbl.add_theme_constant_override("outline_size", 4)
@@ -867,7 +882,7 @@ func _build_hud() -> void:
 		cd_lbl.offset_top = -17.0
 		cd_lbl.offset_bottom = -2.0
 		cd_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		cd_lbl.add_theme_font_size_override("font_size", 10)
+		cd_lbl.add_theme_font_size_override("font_size", 12)
 		cd_lbl.add_theme_color_override("font_color", Color(1.0, 0.90, 0.42))
 		cd_lbl.add_theme_color_override("font_outline_color", Color(0.02, 0.02, 0.05, 0.98))
 		cd_lbl.add_theme_constant_override("outline_size", 4)
@@ -879,7 +894,7 @@ func _build_hud() -> void:
 	_hp_pot_btn.custom_minimum_size = Vector2(92.0, 58.0)
 	_hp_pot_btn.icon = DataManager.get_item_icon("hp_potion_s")
 	_hp_pot_btn.expand_icon = true
-	_hp_pot_btn.add_theme_font_size_override("font_size", 11)
+	_hp_pot_btn.add_theme_font_size_override("font_size", 13)
 	UIThemeHelper.style_button(_hp_pot_btn, Color(0.26, 0.10, 0.14, 0.95), Color(1.0, 0.45, 0.55, 0.7))
 	_hp_pot_btn.pressed.connect(func() -> void: InventoryManager.use_potion(true))
 	sk_hb.add_child(_hp_pot_btn)
@@ -888,7 +903,7 @@ func _build_hud() -> void:
 	_mp_pot_btn.custom_minimum_size = Vector2(92.0, 58.0)
 	_mp_pot_btn.icon = DataManager.get_item_icon("mp_potion_s")
 	_mp_pot_btn.expand_icon = true
-	_mp_pot_btn.add_theme_font_size_override("font_size", 11)
+	_mp_pot_btn.add_theme_font_size_override("font_size", 13)
 	UIThemeHelper.style_button(_mp_pot_btn, Color(0.10, 0.18, 0.32, 0.95), Color(0.45, 0.75, 1.0, 0.7))
 	_mp_pot_btn.pressed.connect(func() -> void: InventoryManager.use_potion(false))
 	sk_hb.add_child(_mp_pot_btn)
@@ -896,7 +911,7 @@ func _build_hud() -> void:
 	_auto_btn = Button.new()
 	_auto_btn.custom_minimum_size = Vector2(82.0, 58.0)
 	_auto_btn.text = "⚔ AUTO\n[T] TẮT"
-	_auto_btn.add_theme_font_size_override("font_size", 11)
+	_auto_btn.add_theme_font_size_override("font_size", 13)
 	UIThemeHelper.style_button(_auto_btn)
 	_auto_btn.pressed.connect(func() -> void: GameManager.toggle_auto_combat())
 	sk_hb.add_child(_auto_btn)
@@ -911,7 +926,7 @@ func _build_hud() -> void:
 	_exp_lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_exp_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_exp_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_exp_lbl.add_theme_font_size_override("font_size", 10)
+	_exp_lbl.add_theme_font_size_override("font_size", 12)
 	exp_wrap.add_child(_exp_lbl)
 
 	# --- GÓC DƯỚI PHẢI: CỤM NÚT MỞ 8 CỬA SỔ HỆ THỐNG ---
@@ -947,7 +962,7 @@ func _build_hud() -> void:
 		nb.text = str(nd[1])
 		nb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nb.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		nb.add_theme_font_size_override("font_size", 11)
+		nb.add_theme_font_size_override("font_size", 13)
 		UIThemeHelper.style_button(nb)
 		var tid := str(nd[0])
 		nb.pressed.connect(func() -> void:
@@ -1176,7 +1191,7 @@ func _refresh_quest_tracker() -> void:
 		var done_lbl := Label.new()
 		done_lbl.text = "Đã hoàn thành mọi nhiệm vụ hiện tại!"
 		done_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		done_lbl.add_theme_font_size_override("font_size", 12)
+		done_lbl.add_theme_font_size_override("font_size", 13)
 		_quest_tracker_vbox.add_child(done_lbl)
 		return
 
@@ -1194,14 +1209,14 @@ func _refresh_quest_tracker() -> void:
 		var qlbl := Label.new()
 		qlbl.text = "• %s (%d/%d)" % [str(qdef.get("name", "")), prog, goal]
 		qlbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		qlbl.add_theme_font_size_override("font_size", 12)
+		qlbl.add_theme_font_size_override("font_size", 13)
 		qlbl.add_theme_color_override("font_color", Color(0.48, 1.0, 0.78) if done else Color(0.92, 0.90, 0.84))
 		box.add_child(qlbl)
 
 		if done:
 			var cbtn := Button.new()
 			cbtn.text = "🎁 Nhận Thưởng Ngay"
-			cbtn.add_theme_font_size_override("font_size", 11)
+			cbtn.add_theme_font_size_override("font_size", 13)
 			UIThemeHelper.style_gold_button(cbtn)
 			var qid_cap := str(qid)
 			cbtn.pressed.connect(func() -> void: QuestManager.claim_quest_reward(qid_cap))
@@ -1269,7 +1284,7 @@ func _build_modal_window() -> void:
 		var tb := Button.new()
 		tb.text = str(TAB_TITLES.get(tid, tid))
 		tb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		tb.add_theme_font_size_override("font_size", 12)
+		tb.add_theme_font_size_override("font_size", 13)
 		UIThemeHelper.style_button(tb)
 		var tab_cap := tid
 		tb.pressed.connect(func() -> void:
@@ -1391,13 +1406,13 @@ func _render_tab_character_and_bag() -> void:
 	for line in stat_lines:
 		var l := Label.new()
 		l.text = line
-		l.add_theme_font_size_override("font_size", 12)
+		l.add_theme_font_size_override("font_size", 13)
 		st_grid.add_child(l)
 
 	# Phân bổ điểm Tiềm Năng
 	var alloc_hdr := Label.new()
 	alloc_hdr.text = "✦ PHÂN BỔ TIỀM NĂNG (Còn %d điểm)" % PlayerManager.stat_points
-	alloc_hdr.add_theme_font_size_override("font_size", 13)
+	alloc_hdr.add_theme_font_size_override("font_size", 14)
 	alloc_hdr.add_theme_color_override("font_color", Color(0.48, 1.0, 0.82))
 	st_vb.add_child(alloc_hdr)
 
@@ -1414,14 +1429,14 @@ func _render_tab_character_and_bag() -> void:
 		var albl := Label.new()
 		albl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		albl.text = "%s: %d" % [str(ad[1]), int(PlayerManager.allocated_stats.get(akey, 0))]
-		albl.add_theme_font_size_override("font_size", 12)
+		albl.add_theme_font_size_override("font_size", 13)
 		row.add_child(albl)
 
 		for add_n in [1, 5]:
 			var abtn := Button.new()
 			abtn.text = "+%d" % add_n
 			abtn.disabled = PlayerManager.stat_points <= 0
-			abtn.add_theme_font_size_override("font_size", 11)
+			abtn.add_theme_font_size_override("font_size", 13)
 			UIThemeHelper.style_button(abtn)
 			var k_cap := akey
 			var n_cap: int = add_n
@@ -1476,7 +1491,7 @@ func _render_tab_character_and_bag() -> void:
 			var enh_v: int = int(it.get("enh", 0))
 			var enh_tag: String = " +%d" % enh_v if enh_v > 0 else ""
 			meta_lbl.text = "%s%s\n⚜%d" % [sname, enh_tag, EquipmentManager.get_item_power(it)]
-			meta_lbl.add_theme_font_size_override("font_size", 11)
+			meta_lbl.add_theme_font_size_override("font_size", 13)
 			meta_lbl.add_theme_color_override("font_color", rar_col)
 			top_hb2.add_child(meta_lbl)
 
@@ -1487,7 +1502,7 @@ func _render_tab_character_and_bag() -> void:
 			var fbtn := Button.new()
 			fbtn.text = "🔨Rèn"
 			fbtn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			fbtn.add_theme_font_size_override("font_size", 10)
+			fbtn.add_theme_font_size_override("font_size", 12)
 			UIThemeHelper.style_button(fbtn)
 			var uid_cap: String = str(it.get("uid", ""))
 			fbtn.pressed.connect(func() -> void:
@@ -1499,7 +1514,7 @@ func _render_tab_character_and_bag() -> void:
 			var ubtn := Button.new()
 			ubtn.text = "Tháo"
 			ubtn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			ubtn.add_theme_font_size_override("font_size", 10)
+			ubtn.add_theme_font_size_override("font_size", 12)
 			UIThemeHelper.style_button(ubtn)
 			var slot_cap: String = sid
 			ubtn.pressed.connect(func() -> void: EquipmentManager.unequip_slot(slot_cap))
@@ -1514,7 +1529,7 @@ func _render_tab_character_and_bag() -> void:
 			empty_hb.add_child(UIThemeHelper.make_icon_box(ghost_tex, 38.0, Color(0.5, 0.5, 0.6), true))
 			var elbl := Label.new()
 			elbl.text = "%s\n[Trống]" % sname
-			elbl.add_theme_font_size_override("font_size", 11)
+			elbl.add_theme_font_size_override("font_size", 13)
 			elbl.add_theme_color_override("font_color", Color(0.56, 0.60, 0.68))
 			empty_hb.add_child(elbl)
 
@@ -1531,13 +1546,13 @@ func _render_tab_character_and_bag() -> void:
 	var bag_lbl := Label.new()
 	bag_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bag_lbl.text = "🎒 LƯỚI TÚI TRANG BỊ (%d / %d) — Rê chuột so sánh · Chuột phải mặc nhanh" % [InventoryManager.equipment_bag.size(), InventoryManager.max_bag_slots]
-	bag_lbl.add_theme_font_size_override("font_size", 13)
+	bag_lbl.add_theme_font_size_override("font_size", 14)
 	bag_lbl.add_theme_color_override("font_color", Color(1.0, 0.86, 0.45))
 	bag_hdr_hb.add_child(bag_lbl)
 
 	var sort_btn := Button.new()
 	sort_btn.text = "⇅ Sắp Xếp"
-	sort_btn.add_theme_font_size_override("font_size", 11)
+	sort_btn.add_theme_font_size_override("font_size", 13)
 	UIThemeHelper.style_button(sort_btn)
 	sort_btn.pressed.connect(func() -> void:
 		_selected_bag_idx = 0
@@ -1547,7 +1562,7 @@ func _render_tab_character_and_bag() -> void:
 
 	var sell0_btn := Button.new()
 	sell0_btn.text = "💰 Bán Trắng"
-	sell0_btn.add_theme_font_size_override("font_size", 11)
+	sell0_btn.add_theme_font_size_override("font_size", 13)
 	UIThemeHelper.style_button(sell0_btn)
 	sell0_btn.pressed.connect(func() -> void:
 		var res := InventoryManager.bulk_sell_up_to_rarity(0)
@@ -1557,7 +1572,7 @@ func _render_tab_character_and_bag() -> void:
 
 	var sell1_btn := Button.new()
 	sell1_btn.text = "💰 Bán Trắng+Lục"
-	sell1_btn.add_theme_font_size_override("font_size", 11)
+	sell1_btn.add_theme_font_size_override("font_size", 13)
 	UIThemeHelper.style_button(sell1_btn)
 	sell1_btn.pressed.connect(func() -> void:
 		var res := InventoryManager.bulk_sell_up_to_rarity(1)
@@ -1573,7 +1588,7 @@ func _render_tab_character_and_bag() -> void:
 		var fb := Button.new()
 		var fid := str(fpair[0])
 		fb.text = str(fpair[1])
-		fb.add_theme_font_size_override("font_size", 11)
+		fb.add_theme_font_size_override("font_size", 13)
 		if _bag_filter == fid:
 			UIThemeHelper.style_gold_button(fb)
 		else:
@@ -1645,7 +1660,7 @@ func _render_tab_character_and_bag() -> void:
 			var cur_pwr := EquipmentManager.get_item_power(cur_eq) if not cur_eq.is_empty() else 0
 			var top_badge := Label.new()
 			top_badge.position = Vector2(4.0, 2.0)
-			top_badge.add_theme_font_size_override("font_size", 10)
+			top_badge.add_theme_font_size_override("font_size", 12)
 			top_badge.add_theme_color_override("font_outline_color", Color(0.02, 0.02, 0.05, 0.98))
 			top_badge.add_theme_constant_override("outline_size", 3)
 			top_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1665,7 +1680,7 @@ func _render_tab_character_and_bag() -> void:
 			btm_badge.offset_top = -16.0
 			btm_badge.offset_bottom = -2.0
 			btm_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-			btm_badge.add_theme_font_size_override("font_size", 10)
+			btm_badge.add_theme_font_size_override("font_size", 12)
 			btm_badge.add_theme_color_override("font_color", Color(1.0, 0.88, 0.42) if enh_val > 0 else Color(0.82, 0.86, 0.92))
 			btm_badge.add_theme_color_override("font_outline_color", Color(0.02, 0.02, 0.05, 0.98))
 			btm_badge.add_theme_constant_override("outline_size", 3)
@@ -1711,7 +1726,7 @@ func _render_tab_character_and_bag() -> void:
 
 	var sb_hdr := Label.new()
 	sb_hdr.text = "🧪 ĐAN DƯỢC, NGUYÊN LIỆU, LINH NGỌC & CỔ VẬT XẾP CHỒNG"
-	sb_hdr.add_theme_font_size_override("font_size", 13)
+	sb_hdr.add_theme_font_size_override("font_size", 14)
 	sb_hdr.add_theme_color_override("font_color", Color(0.52, 1.0, 0.84))
 	sb_vb.add_child(sb_hdr)
 
@@ -1737,7 +1752,7 @@ func _render_tab_character_and_bag() -> void:
 		var lbl := Label.new()
 		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		lbl.add_theme_font_size_override("font_size", 11)
+		lbl.add_theme_font_size_override("font_size", 13)
 
 		if key_str.begins_with("gem_"):
 			var gid_part: String = key_str.split(":")[0]
@@ -1750,7 +1765,7 @@ func _render_tab_character_and_bag() -> void:
 			if cnt >= 3 and int(key_str.split(":")[1]) < 3:
 				var fuse_btn := Button.new()
 				fuse_btn.text = "✦3->1"
-				fuse_btn.add_theme_font_size_override("font_size", 10)
+				fuse_btn.add_theme_font_size_override("font_size", 12)
 				UIThemeHelper.style_gold_button(fuse_btn)
 				fuse_btn.pressed.connect(func() -> void:
 					if InventoryManager.fuse_gems(key_str):
@@ -1767,7 +1782,7 @@ func _render_tab_character_and_bag() -> void:
 			if key_str in ["hp_potion_s", "mp_potion_s"]:
 				var ubtn := Button.new()
 				ubtn.text = "Dùng"
-				ubtn.add_theme_font_size_override("font_size", 10)
+				ubtn.add_theme_font_size_override("font_size", 12)
 				UIThemeHelper.style_button(ubtn)
 				var is_hp: bool = (key_str == "hp_potion_s")
 				ubtn.pressed.connect(func() -> void: InventoryManager.use_potion(is_hp))
@@ -1786,7 +1801,7 @@ func _refresh_bag_comparison_panel() -> void:
 		var tip_lbl := Label.new()
 		tip_lbl.text = "💡 Túi trang bị hiện đang trống — Hãy ra ngoài 4 cổng thôn săn yêu thú, mở Kỳ Ngộ Bảo Rương hoặc đánh Boss để thu thập Thần Khí!"
 		tip_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		tip_lbl.add_theme_font_size_override("font_size", 12)
+		tip_lbl.add_theme_font_size_override("font_size", 13)
 		tip_lbl.add_theme_color_override("font_color", Color(0.75, 0.82, 0.88))
 		tip_card.add_child(tip_lbl)
 		return
@@ -1822,7 +1837,7 @@ func _refresh_bag_comparison_panel() -> void:
 	var tag_lbl := Label.new()
 	var cmp_str := "▲ +%d Chiến lực" % diff if diff > 0 else ("▼ %d Chiến lực" % diff if diff < 0 else "= Ngang chiến lực")
 	tag_lbl.text = "[ĐANG CHỌN TRONG TÚI] · %s" % cmp_str
-	tag_lbl.add_theme_font_size_override("font_size", 11)
+	tag_lbl.add_theme_font_size_override("font_size", 13)
 	tag_lbl.add_theme_color_override("font_color", Color(0.42, 1.0, 0.72) if diff >= 0 else Color(1.0, 0.52, 0.48))
 	l_title_vb.add_child(tag_lbl)
 
@@ -1830,14 +1845,14 @@ func _refresh_bag_comparison_panel() -> void:
 	var lk_str := "🔒 " if bool(bag_it.get("locked", false)) else ""
 	name_lbl.text = "%s%s (Cấp %d · ⚜%d)" % [lk_str, _format_equip_title(bag_it), int(bag_it.get("req_lv", 1)), bag_pwr]
 	name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	name_lbl.add_theme_font_size_override("font_size", 13)
+	name_lbl.add_theme_font_size_override("font_size", 14)
 	name_lbl.add_theme_color_override("font_color", bag_rar_col)
 	l_title_vb.add_child(name_lbl)
 
 	var l_stats := Label.new()
 	l_stats.text = _format_equip_details_inline(bag_it)
 	l_stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l_stats.add_theme_font_size_override("font_size", 11)
+	l_stats.add_theme_font_size_override("font_size", 13)
 	l_stats.add_theme_color_override("font_color", Color(0.88, 0.92, 0.96))
 	l_vb.add_child(l_stats)
 
@@ -1847,14 +1862,14 @@ func _refresh_bag_comparison_panel() -> void:
 
 	var eq_btn := Button.new()
 	eq_btn.text = "⚔ Mặc Ngay"
-	eq_btn.add_theme_font_size_override("font_size", 11)
+	eq_btn.add_theme_font_size_override("font_size", 13)
 	UIThemeHelper.style_gold_button(eq_btn)
 	eq_btn.pressed.connect(func() -> void: EquipmentManager.equip_from_bag(idx_sel))
 	act_hb.add_child(eq_btn)
 
 	var fg_btn := Button.new()
 	fg_btn.text = "🔨 Rèn / Ngọc"
-	fg_btn.add_theme_font_size_override("font_size", 11)
+	fg_btn.add_theme_font_size_override("font_size", 13)
 	UIThemeHelper.style_button(fg_btn)
 	var uid_cap2: String = str(bag_it.get("uid", ""))
 	fg_btn.pressed.connect(func() -> void:
@@ -1865,14 +1880,14 @@ func _refresh_bag_comparison_panel() -> void:
 
 	var lk_btn := Button.new()
 	lk_btn.text = "🔓 Mở Khóa" if bool(bag_it.get("locked", false)) else "🔒 Khóa"
-	lk_btn.add_theme_font_size_override("font_size", 11)
+	lk_btn.add_theme_font_size_override("font_size", 13)
 	UIThemeHelper.style_button(lk_btn)
 	lk_btn.pressed.connect(func() -> void: InventoryManager.toggle_lock_equipment(idx_sel))
 	act_hb.add_child(lk_btn)
 
 	var sl_btn := Button.new()
 	sl_btn.text = "💰 Bán +%d" % EquipmentManager.get_sell_price(bag_it)
-	sl_btn.add_theme_font_size_override("font_size", 11)
+	sl_btn.add_theme_font_size_override("font_size", 13)
 	UIThemeHelper.style_button(sl_btn, Color(0.28, 0.14, 0.12, 0.95))
 	sl_btn.pressed.connect(func() -> void: InventoryManager.sell_equipment(idx_sel))
 	act_hb.add_child(sl_btn)
@@ -1890,7 +1905,7 @@ func _refresh_bag_comparison_panel() -> void:
 
 	var r_tag := Label.new()
 	r_tag.text = "[ĐANG MẶC — Ô %s]" % str(bag_it.get("slot_name", slot_id)).to_upper()
-	r_tag.add_theme_font_size_override("font_size", 11)
+	r_tag.add_theme_font_size_override("font_size", 13)
 	r_tag.add_theme_color_override("font_color", Color(1.0, 0.86, 0.48))
 	r_vb.add_child(r_tag)
 
@@ -1898,7 +1913,7 @@ func _refresh_bag_comparison_panel() -> void:
 		var empty_eq_lbl := Label.new()
 		empty_eq_lbl.text = "Chưa mặc trang bị ở vị trí này.\nNhấn [⚔ Mặc Ngay] hoặc Chuột Phải vào ô đồ để trang bị!"
 		empty_eq_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		empty_eq_lbl.add_theme_font_size_override("font_size", 11)
+		empty_eq_lbl.add_theme_font_size_override("font_size", 13)
 		empty_eq_lbl.add_theme_color_override("font_color", Color(0.68, 0.74, 0.82))
 		r_vb.add_child(empty_eq_lbl)
 	else:
@@ -1911,14 +1926,14 @@ func _refresh_bag_comparison_panel() -> void:
 		r_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		r_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		r_name.text = "%s\nCấp %d · ⚜%d" % [_format_equip_title(eq_it), int(eq_it.get("req_lv", 1)), eq_pwr]
-		r_name.add_theme_font_size_override("font_size", 12)
+		r_name.add_theme_font_size_override("font_size", 13)
 		r_name.add_theme_color_override("font_color", eq_rar_col)
 		r_top.add_child(r_name)
 
 		var r_stats := Label.new()
 		r_stats.text = _format_equip_details_inline(eq_it)
 		r_stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		r_stats.add_theme_font_size_override("font_size", 11)
+		r_stats.add_theme_font_size_override("font_size", 13)
 		r_stats.add_theme_color_override("font_color", Color(0.80, 0.85, 0.92))
 		r_vb.add_child(r_stats)
 
@@ -1976,7 +1991,7 @@ func _render_tab_forge() -> void:
 		var tag := "[Đang Mặc] " if is_eq else "[Trong Túi] "
 		btn.text = "%s%s (⚜%d)" % [tag, _format_equip_title(it), EquipmentManager.get_item_power(it)]
 		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		btn.add_theme_font_size_override("font_size", 12)
+		btn.add_theme_font_size_override("font_size", 13)
 		if uid == _forge_selected_uid:
 			UIThemeHelper.style_gold_button(btn)
 		else:
@@ -2024,7 +2039,7 @@ func _render_tab_forge() -> void:
 	var det_lbl := Label.new()
 	det_lbl.text = _format_equip_details(target_item)
 	det_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	det_lbl.add_theme_font_size_override("font_size", 12)
+	det_lbl.add_theme_font_size_override("font_size", 13)
 	preview_text_vb.add_child(det_lbl)
 
 	var req := EquipmentManager.get_enhance_requirement(target_item)
@@ -2039,7 +2054,7 @@ func _render_tab_forge() -> void:
 		req_lbl.text = "Chi phí lên +%d: 💰 %d Vàng  |  🔷 %d Đá Cường Hóa (Hiện có: %d)  |  Tỷ lệ thành công: %d%%\n(Thất bại không bị tụt cấp cường hóa)" % [
 			int(target_item.get("enh", 0)) + 1, int(req["gold"]), int(req["stones"]), stones_owned, int(round(float(req["chance"]) * 100.0))
 		]
-		req_lbl.add_theme_font_size_override("font_size", 12)
+		req_lbl.add_theme_font_size_override("font_size", 13)
 		req_lbl.add_theme_color_override("font_color", Color(1.0, 0.90, 0.62))
 		enh_vb.add_child(req_lbl)
 
@@ -2094,12 +2109,12 @@ func _render_tab_forge() -> void:
 		var glbl := Label.new()
 		glbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		glbl.text = "%s (Đang có: %d)" % [InventoryManager.get_gem_display_name(gkey), cnt]
-		glbl.add_theme_font_size_override("font_size", 12)
+		glbl.add_theme_font_size_override("font_size", 13)
 		grow.add_child(glbl)
 
 		var sock_btn := Button.new()
 		sock_btn.text = "Khảm Vào Trang Bị"
-		sock_btn.add_theme_font_size_override("font_size", 11)
+		sock_btn.add_theme_font_size_override("font_size", 13)
 		UIThemeHelper.style_button(sock_btn)
 		sock_btn.pressed.connect(func() -> void:
 			if EquipmentManager.socket_gem_into_item(target_item, gkey):
@@ -2112,7 +2127,7 @@ func _render_tab_forge() -> void:
 		if cnt >= 3 and tier_val < 3:
 			var fbtn := Button.new()
 			fbtn.text = "✦ Ghép 3 Viên Lên Cấp %d" % (tier_val + 2)
-			fbtn.add_theme_font_size_override("font_size", 11)
+			fbtn.add_theme_font_size_override("font_size", 13)
 			UIThemeHelper.style_gold_button(fbtn)
 			fbtn.pressed.connect(func() -> void:
 				if InventoryManager.fuse_gems(gkey):
@@ -2124,7 +2139,7 @@ func _render_tab_forge() -> void:
 	if not found_gem:
 		var ng_lbl := Label.new()
 		ng_lbl.text = "Trong túi chưa có Ngọc. Có thể săn Quái/Boss hoặc mua Ngọc Cấp 1 tại Thương Hội (B)."
-		ng_lbl.add_theme_font_size_override("font_size", 12)
+		ng_lbl.add_theme_font_size_override("font_size", 13)
 		ng_lbl.add_theme_color_override("font_color", Color(0.72, 0.76, 0.84))
 		gem_vb.add_child(ng_lbl)
 
@@ -2174,7 +2189,7 @@ func _render_tab_skills() -> void:
 		var desc_lbl := Label.new()
 		desc_lbl.text = str(sk.get("desc", ""))
 		desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		desc_lbl.add_theme_font_size_override("font_size", 12)
+		desc_lbl.add_theme_font_size_override("font_size", 13)
 		vb.add_child(desc_lbl)
 
 		var eff_lv := maxi(1, cur_lv)
@@ -2184,7 +2199,7 @@ func _render_tab_skills() -> void:
 		stat_lbl.text = "Uy lực: %d%% Công kích   |   Nội lực: %d MP   |   Hồi chiêu: %.1f giây" % [
 			mult_pct, int(sk.get("mp_cost", 0)), 0.0 if is_basic else cd_val
 		]
-		stat_lbl.add_theme_font_size_override("font_size", 12)
+		stat_lbl.add_theme_font_size_override("font_size", 13)
 		stat_lbl.add_theme_color_override("font_color", Color(0.92, 0.88, 0.70))
 		vb.add_child(stat_lbl)
 
@@ -2237,7 +2252,7 @@ func _render_tab_cultivation() -> void:
 			step_type, int(binfo["req_level"]), int(binfo["stone_cost"]),
 			int(round(float(binfo["chance"]) * 100.0)), int(round(PlayerManager.realm_pity * 100.0))
 		]
-		b_lbl.add_theme_font_size_override("font_size", 13)
+		b_lbl.add_theme_font_size_override("font_size", 14)
 		r_vb.add_child(b_lbl)
 
 		var b_btn := Button.new()
@@ -2283,13 +2298,13 @@ func _render_tab_cultivation() -> void:
 		var mlbl := Label.new()
 		mlbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		mlbl.text = "%s · Tầng %d/%d (+%.1f)" % [str(m_def.get("name", mid)), cur, max_m, per_lv * float(cur)]
-		mlbl.add_theme_font_size_override("font_size", 12)
+		mlbl.add_theme_font_size_override("font_size", 13)
 		row.add_child(mlbl)
 
 		var mbtn := Button.new()
 		mbtn.text = "Tối Đa" if cur >= max_m else "Khai Thông (💎%d)" % cost
 		mbtn.disabled = cur >= max_m or PlayerManager.spirit_stones < cost
-		mbtn.add_theme_font_size_override("font_size", 11)
+		mbtn.add_theme_font_size_override("font_size", 13)
 		UIThemeHelper.style_button(mbtn)
 		var mid_cap := mid
 		mbtn.pressed.connect(func() -> void: PlayerManager.upgrade_meridian(mid_cap))
@@ -2324,14 +2339,14 @@ func _render_tab_cultivation() -> void:
 		var tlbl := Label.new()
 		tlbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tlbl.text = "%s · Cấp %d/%d" % [str(tp_def.get("name", tid)), cur, max_t]
-		tlbl.add_theme_font_size_override("font_size", 12)
+		tlbl.add_theme_font_size_override("font_size", 13)
 		tlbl.add_theme_color_override("font_color", Color(1.0, 0.92, 0.68))
 		row.add_child(tlbl)
 
 		var tbtn := Button.new()
 		tbtn.text = "Tối Đa" if cur >= max_t else "Tu Luyện (💰%d)" % cost
 		tbtn.disabled = cur >= max_t or PlayerManager.gold < cost
-		tbtn.add_theme_font_size_override("font_size", 11)
+		tbtn.add_theme_font_size_override("font_size", 13)
 		UIThemeHelper.style_button(tbtn)
 		var tid_cap := tid
 		tbtn.pressed.connect(func() -> void: PlayerManager.upgrade_mental_art(tid_cap))
@@ -2339,7 +2354,7 @@ func _render_tab_cultivation() -> void:
 
 		var dlbl := Label.new()
 		dlbl.text = str(tp_def.get("desc", ""))
-		dlbl.add_theme_font_size_override("font_size", 11)
+		dlbl.add_theme_font_size_override("font_size", 13)
 		dlbl.add_theme_color_override("font_color", Color(0.75, 0.80, 0.88))
 		box.add_child(dlbl)
 
@@ -2380,7 +2395,7 @@ func _render_tab_quests() -> void:
 		var d_lbl := Label.new()
 		d_lbl.text = str(qdef.get("desc", ""))
 		d_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		d_lbl.add_theme_font_size_override("font_size", 12)
+		d_lbl.add_theme_font_size_override("font_size", 13)
 		vb.add_child(d_lbl)
 
 		var rew: Dictionary = qdef.get("rewards", {})
@@ -2388,7 +2403,7 @@ func _render_tab_quests() -> void:
 		r_lbl.text = "Phần thưởng: +%d EXP  |  💰 +%d Vàng  |  💎 +%d Linh Thạch" % [
 			int(rew.get("exp", 0)), int(rew.get("gold", 0)), int(rew.get("spirit_stones", 0))
 		]
-		r_lbl.add_theme_font_size_override("font_size", 12)
+		r_lbl.add_theme_font_size_override("font_size", 13)
 		r_lbl.add_theme_color_override("font_color", Color(0.95, 0.86, 0.60))
 		vb.add_child(r_lbl)
 
@@ -2415,7 +2430,7 @@ func _render_tab_quests() -> void:
 			var fq := QuestManager.get_quest_def(str(fqid))
 			var fl := Label.new()
 			fl.text = "✔ [%s] %s" % [str(fq.get("type", "")), str(fq.get("name", str(fqid)))]
-			fl.add_theme_font_size_override("font_size", 12)
+			fl.add_theme_font_size_override("font_size", 13)
 			fl.add_theme_color_override("font_color", Color(0.70, 0.80, 0.76))
 			_modal_content_vbox.add_child(fl)
 
@@ -2451,7 +2466,7 @@ func _render_tab_shop() -> void:
 			str(idef.get("name", pid_str)), InventoryManager.get_item_count(pid_str), str(idef.get("desc", ""))
 		]
 		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		lbl.add_theme_font_size_override("font_size", 12)
+		lbl.add_theme_font_size_override("font_size", 13)
 		hb.add_child(lbl)
 
 		for qty in [1, 5]:
@@ -2459,7 +2474,7 @@ func _render_tab_shop() -> void:
 			var bbtn := Button.new()
 			bbtn.text = "Mua x%d (💰%d)" % [qty, cost]
 			bbtn.disabled = PlayerManager.gold < cost
-			bbtn.add_theme_font_size_override("font_size", 11)
+			bbtn.add_theme_font_size_override("font_size", 13)
 			UIThemeHelper.style_button(bbtn)
 			var pid_cap: String = str(pid)
 			var q_cap: int = int(qty)
@@ -2534,13 +2549,13 @@ func _render_tab_shop() -> void:
 		var glbl := Label.new()
 		glbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		glbl.text = "%s (Có: %d)" % [InventoryManager.get_gem_display_name(gkey), InventoryManager.get_item_count(gkey)]
-		glbl.add_theme_font_size_override("font_size", 12)
+		glbl.add_theme_font_size_override("font_size", 13)
 		ghb.add_child(glbl)
 
 		var gbtn := Button.new()
 		gbtn.text = "Mua (💰120)"
 		gbtn.disabled = PlayerManager.gold < 120
-		gbtn.add_theme_font_size_override("font_size", 11)
+		gbtn.add_theme_font_size_override("font_size", 13)
 		UIThemeHelper.style_button(gbtn)
 		var gk_cap := gkey
 		gbtn.pressed.connect(func() -> void:
@@ -2564,7 +2579,7 @@ func _render_tab_shop() -> void:
 	var ch_lbl := Label.new()
 	ch_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ch_lbl.text = "BẢO RƯƠNG THẦN KHÍ HUYỀN GIỚI (Cấp %d)\nMở ngay 1 trang bị ngẫu nhiên phẩm chất từ Tinh Xảo [Lục] đến Tiên Khí!" % PlayerManager.level
-	ch_lbl.add_theme_font_size_override("font_size", 13)
+	ch_lbl.add_theme_font_size_override("font_size", 14)
 	ch_lbl.add_theme_color_override("font_color", Color(1.0, 0.90, 0.55))
 	ch_hb.add_child(ch_lbl)
 
@@ -2616,7 +2631,7 @@ func _render_tab_map() -> void:
 		var d_lbl := Label.new()
 		d_lbl.text = str(m.get("desc", ""))
 		d_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		d_lbl.add_theme_font_size_override("font_size", 12)
+		d_lbl.add_theme_font_size_override("font_size", 13)
 		vb.add_child(d_lbl)
 
 		var tbtn := Button.new()
@@ -2658,7 +2673,7 @@ func _render_tab_system() -> void:
 	info_lbl.text = "Ô Lưu đang dùng: Ô %d  |  Thời gian tu luyện: %d phút  |  Quái đã diệt: %d  |  Boss đã hạ: %d" % [
 		SaveManager.current_slot + 1, mins, PlayerManager.total_kills, PlayerManager.boss_kills
 	]
-	info_lbl.add_theme_font_size_override("font_size", 13)
+	info_lbl.add_theme_font_size_override("font_size", 14)
 	info_lbl.add_theme_color_override("font_color", Color(0.55, 0.98, 0.84))
 	vb.add_child(info_lbl)
 
@@ -2739,7 +2754,7 @@ func _render_tab_system() -> void:
 
 	var g_lbl := Label.new()
 	g_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	g_lbl.add_theme_font_size_override("font_size", 13)
+	g_lbl.add_theme_font_size_override("font_size", 14)
 	g_lbl.text = """📖 CẨM NANG ĐIỀU KHIỂN CLICK-TO-MOVE (HUYỀN GIỚI – TU TIÊN KÝ):
 • Chuột Trái xuống đất (hoặc giữ Chuột Trái): Di chuyển nhân vật theo hướng chỉ định.
 • Chuột Trái vào Quái / Boss: Khóa mục tiêu, tự động chạy vào tầm cung và liên tục bắn tên.
