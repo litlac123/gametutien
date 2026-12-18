@@ -281,6 +281,15 @@ func upgrade_skill(skill_id: String) -> bool:
 	EventBus.skills_changed.emit()
 	return true
 
+const SPIRIT_STONE_PRICE := 40 # Vàng cho 1 Linh Thạch ở Thương Hội
+
+## Đổi Vàng lấy Linh Thạch tại Thương Hội
+func buy_spirit_stones(count: int) -> bool:
+	var cost := SPIRIT_STONE_PRICE * count
+	if count <= 0 or gold < cost:
+		return false
+	add_currency(-cost, count)
+	return true
 ## Còn kỹ năng nào đã đủ cấp mở mà chưa đạt cấp tối đa không
 func has_upgradable_skill() -> bool:
 	return not _upgradable_skill_ids().is_empty()

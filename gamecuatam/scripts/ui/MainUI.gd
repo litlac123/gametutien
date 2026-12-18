@@ -2473,6 +2473,36 @@ func _render_tab_shop() -> void:
 			)
 			hb.add_child(bbtn)
 
+	# 1b. Đổi Vàng lấy Linh Thạch (Linh Thạch dùng để đột phá cảnh giới)
+	var ss_card := PanelContainer.new()
+	ss_card.add_theme_stylebox_override("panel", UIThemeHelper.make_panel(Color(0.06, 0.12, 0.16, 0.95)))
+	_modal_content_vbox.add_child(ss_card)
+	var ss_hb := HBoxContainer.new()
+	ss_hb.add_theme_constant_override("separation", 12)
+	ss_card.add_child(ss_hb)
+	var ss_lbl := Label.new()
+	ss_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ss_lbl.text = "💠 Đổi Vàng lấy Linh Thạch (Đang có: %d) — Linh Thạch dùng để Đột Phá Cảnh Giới. Giá: %d Vàng / 1 viên" % [PlayerManager.spirit_stones, PlayerManager.SPIRIT_STONE_PRICE]
+	ss_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	ss_lbl.add_theme_font_size_override("font_size", 12)
+	ss_lbl.add_theme_color_override("font_color", Color(0.37, 0.96, 0.88))
+	ss_hb.add_child(ss_lbl)
+	for ss_qty in [10, 50]:
+		var ss_cost: int = PlayerManager.SPIRIT_STONE_PRICE * int(ss_qty)
+		var ss_btn := Button.new()
+		ss_btn.text = "Đổi x%d (💰%d)" % [ss_qty, ss_cost]
+		ss_btn.disabled = PlayerManager.gold < ss_cost
+		ss_btn.add_theme_font_size_override("font_size", 11)
+		UIThemeHelper.style_button(ss_btn)
+		var ss_q: int = int(ss_qty)
+		ss_btn.pressed.connect(func() -> void:
+			if PlayerManager.buy_spirit_stones(ss_q):
+				AudioManager.play_sfx("coin")
+				show_toast("Đã đổi được %d Linh Thạch!" % ss_q, Color(0.37, 0.96, 0.88))
+				_render_current_tab()
+		)
+		ss_hb.add_child(ss_btn)
+
 	# 2. Ngọc Khảm Cấp 1
 	var g_hdr := Label.new()
 	g_hdr.text = "💎 NGỌC LINH KHÍ CẤP 1 (Có thể ghép 3 viên lên bậc cao tại Lò Rèn)"

@@ -48,7 +48,7 @@
     "boss_fire_fox": {
       "gold": [220, 360],
       "spirit_stones_chance": 1.0,
-      "spirit_stones": [18, 28],
+      "spirit_stones": [27, 42],
       "equip_count": 3,
       "min_rarity": 2,
       "signature_id": "bow_fire_spirit",
@@ -62,7 +62,7 @@
     "boss_ancient_treant": {
       "gold": [520, 820],
       "spirit_stones_chance": 1.0,
-      "spirit_stones": [35, 55],
+      "spirit_stones": [53, 83],
       "equip_count": 3,
       "min_rarity": 3,
       "signature_id": "armor_ancient_wood",
@@ -77,7 +77,7 @@
     "boss_frost_demon": {
       "gold": [1100, 1650],
       "spirit_stones_chance": 1.0,
-      "spirit_stones": [75, 110],
+      "spirit_stones": [113, 165],
       "equip_count": 4,
       "min_rarity": 3,
       "signature_id": "jade_frost_heart",
