@@ -1,8 +1,8 @@
 {
   "max_level_mvp": 30,
   "exp_curve": {
-    "base": 80,
-    "factor": 55,
+    "base": 150,
+    "factor": 135,
     "exponent": 1.65,
     "stat_points_per_level": 4,
     "skill_points_per_level": 1
