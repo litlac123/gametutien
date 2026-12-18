@@ -9,6 +9,8 @@ var potion_cooldown: float = 0.0
 func _process(delta: float) -> void:
 	if potion_cooldown > 0.0:
 		potion_cooldown = maxf(0.0, potion_cooldown - delta)
+	if _full_toast_cd > 0.0:
+		_full_toast_cd -= delta
 
 func init_starter_items() -> void:
 	equipment_bag.clear()
@@ -18,13 +20,50 @@ func init_starter_items() -> void:
 	add_stack_item("enh_stone", 5)
 	add_stack_item("gem_atk:0", 1)
 
+const AUTO_SELL_MAX_RARITY := 2 # Chỉ tự bán đồ từ Hiếm trở xuống, không bao giờ đụng đồ Sử Thi+ hay đồ đã Khóa
+var _full_toast_cd: float = 0.0
+
 func add_equipment(item: Dictionary) -> bool:
 	if equipment_bag.size() >= max_bag_slots:
-		EventBus.toast_requested.emit("Túi trang bị đã đầy! Hãy bán bớt đồ cũ.", Color(1.0, 0.45, 0.45))
-		return false
+		return _handle_full_bag(item)
 	equipment_bag.append(item)
 	EventBus.inventory_changed.emit()
 	return true
+
+## Túi đầy: tự bán món yếu nhất (Hiếm trở xuống, chưa Khóa) thay vì bỏ đồ dưới đất.
+## - Đồ mới mạnh hơn món yếu nhất: bán món yếu nhất, cất đồ mới.
+## - Đồ mới yếu hơn (và cũng chỉ Hiếm trở xuống): bán luôn đồ mới lấy Vàng.
+## - Không còn món nào được phép bán: giữ đồ dưới đất và nhắc người chơi.
+func _handle_full_bag(item: Dictionary) -> bool:
+	var new_power := EquipmentManager.get_item_power(item)
+	var weakest := -1
+	var weakest_power := INF
+	for i in range(equipment_bag.size()):
+		var it: Dictionary = equipment_bag[i]
+		if bool(it.get("locked", false)) or int(it.get("rarity", 0)) > AUTO_SELL_MAX_RARITY:
+			continue
+		var pw := float(EquipmentManager.get_item_power(it))
+		if pw < weakest_power:
+			weakest_power = pw
+			weakest = i
+	if weakest >= 0 and float(new_power) > weakest_power:
+		var old: Dictionary = equipment_bag[weakest]
+		var price := EquipmentManager.get_sell_price(old)
+		equipment_bag.remove_at(weakest)
+		equipment_bag.append(item)
+		PlayerManager.add_currency(price, 0)
+		EventBus.combat_log_added.emit("Túi đầy: tự bán [%s] +%d Vàng" % [str(old.get("name", "")), price])
+		EventBus.inventory_changed.emit()
+		return true
+	if int(item.get("rarity", 0)) <= AUTO_SELL_MAX_RARITY:
+		var price2 := EquipmentManager.get_sell_price(item)
+		PlayerManager.add_currency(price2, 0)
+		EventBus.combat_log_added.emit("Túi đầy: tự bán [%s] +%d Vàng" % [str(item.get("name", "")), price2])
+		return true
+	if _full_toast_cd <= 0.0:
+		_full_toast_cd = 6.0
+		EventBus.toast_requested.emit("Túi trang bị đã đầy đồ quý! Hãy mở Túi Đồ (I) bán bớt.", Color(1.0, 0.45, 0.45))
+	return false
 
 func add_stack_item(item_id: String, count: int = 1) -> void:
 	if count <= 0:
