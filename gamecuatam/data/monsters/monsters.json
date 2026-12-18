@@ -2,61 +2,61 @@
   "monsters": {
     "rabbit": {
       "id": "rabbit", "name": "Thỏ Yêu Ngoại Thành", "sprite": "res://assets/characters/monsters/rabbit.png",
-      "draw_height": 46.0, "level": 1, "hp": 65, "atk": 9, "def": 2, "exp": 18,
+      "draw_height": 46.0, "level": 1, "hp": 72, "atk": 9, "def": 2, "exp": 18,
       "detect_range": 180.0, "attack_range": 42.0, "move_speed": 115.0, "attack_cd": 1.35,
       "drop_table": "newbie_wildlife"
     },
     "chicken": {
       "id": "chicken", "name": "Gà Rừng Linh Vũ", "sprite": "res://assets/characters/monsters/chicken.png",
-      "draw_height": 50.0, "level": 2, "hp": 80, "atk": 11, "def": 2, "exp": 22,
+      "draw_height": 50.0, "level": 2, "hp": 90, "atk": 11, "def": 2, "exp": 22,
       "detect_range": 195.0, "attack_range": 44.0, "move_speed": 110.0, "attack_cd": 1.25,
       "drop_table": "newbie_wildlife"
     },
     "hedgehog": {
       "id": "hedgehog", "name": "Nhím Gai Thiết Giáp", "sprite": "res://assets/characters/monsters/hedgehog.png",
-      "draw_height": 46.0, "level": 3, "hp": 115, "atk": 14, "def": 6, "exp": 28,
+      "draw_height": 46.0, "level": 3, "hp": 130, "atk": 15, "def": 6, "exp": 28,
       "detect_range": 210.0, "attack_range": 45.0, "move_speed": 90.0, "attack_cd": 1.4,
       "drop_table": "newbie_wildlife"
     },
     "boar": {
       "id": "boar", "name": "Heo Rừng Nanh Thép", "sprite": "res://assets/characters/monsters/boar.png",
-      "draw_height": 58.0, "level": 4, "hp": 155, "atk": 18, "def": 7, "exp": 38,
+      "draw_height": 58.0, "level": 4, "hp": 186, "atk": 22, "def": 7, "exp": 38,
       "detect_range": 240.0, "attack_range": 52.0, "move_speed": 120.0, "attack_cd": 1.3,
       "drop_table": "newbie_wildlife"
     },
     "deer": {
       "id": "deer", "name": "Hươu Sao Linh Lộc", "sprite": "res://assets/characters/monsters/deer.png",
-      "draw_height": 74.0, "level": 5, "hp": 175, "atk": 20, "def": 6, "exp": 46,
+      "draw_height": 74.0, "level": 5, "hp": 210, "atk": 25, "def": 6, "exp": 46,
       "detect_range": 240.0, "attack_range": 54.0, "move_speed": 130.0, "attack_cd": 1.3,
       "drop_table": "newbie_wildlife"
     },
     "wolf": {
       "id": "wolf", "name": "Sói Yêu Hoang Dã", "sprite": "res://assets/characters/monsters/wolf.png",
-      "draw_height": 64.0, "level": 7, "hp": 245, "atk": 27, "def": 9, "exp": 66,
+      "draw_height": 64.0, "level": 7, "hp": 294, "atk": 34, "def": 9, "exp": 66,
       "detect_range": 290.0, "attack_range": 56.0, "move_speed": 145.0, "attack_cd": 1.15,
       "drop_table": "village_predator"
     },
     "spider": {
       "id": "spider", "name": "Nhện Độc U Lâm", "sprite": "res://assets/characters/monsters/spider.png",
-      "draw_height": 58.0, "level": 11, "hp": 360, "atk": 38, "def": 13, "exp": 105,
+      "draw_height": 58.0, "level": 11, "hp": 432, "atk": 48, "def": 13, "exp": 105,
       "detect_range": 320.0, "attack_range": 220.0, "ranged_color": "#8dff4d", "move_speed": 125.0, "attack_cd": 1.6,
       "drop_table": "bamboo_forest"
     },
     "serpent": {
       "id": "serpent", "name": "Thanh Xà Yêu", "sprite": "res://assets/characters/monsters/serpent.png",
-      "draw_height": 68.0, "level": 15, "hp": 490, "atk": 48, "def": 17, "exp": 150,
+      "draw_height": 68.0, "level": 15, "hp": 588, "atk": 60, "def": 17, "exp": 150,
       "detect_range": 330.0, "attack_range": 240.0, "ranged_color": "#4df5b8", "move_speed": 130.0, "attack_cd": 1.5,
       "drop_table": "bamboo_forest"
     },
     "crystal_golem": {
       "id": "crystal_golem", "name": "Thạch Quái Linh Thạch", "sprite": "res://assets/characters/monsters/crystal_golem.png",
-      "draw_height": 84.0, "level": 22, "hp": 860, "atk": 72, "def": 34, "exp": 265,
+      "draw_height": 84.0, "level": 22, "hp": 1032, "atk": 90, "def": 34, "exp": 265,
       "detect_range": 320.0, "attack_range": 66.0, "move_speed": 95.0, "attack_cd": 1.45,
       "drop_table": "crystal_cave"
     },
     "shadow_bat": {
       "id": "shadow_bat", "name": "Huyết Dực Ma Dơi", "sprite": "res://assets/characters/monsters/shadow_bat.png",
-      "draw_height": 66.0, "level": 25, "hp": 740, "atk": 84, "def": 24, "exp": 295,
+      "draw_height": 66.0, "level": 25, "hp": 888, "atk": 105, "def": 24, "exp": 295,
       "detect_range": 350.0, "attack_range": 260.0, "ranged_color": "#d45eff", "move_speed": 150.0, "attack_cd": 1.35,
       "drop_table": "crystal_cave"
     }
