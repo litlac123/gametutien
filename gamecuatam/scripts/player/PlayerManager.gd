@@ -281,6 +281,16 @@ func upgrade_skill(skill_id: String) -> bool:
 	EventBus.skills_changed.emit()
 	return true
 
+const SPIRIT_STONE_PRICE := 40 # Vàng cho 1 Linh Thạch ở Thương Hội
+
+## Đổi Vàng lấy Linh Thạch tại Thương Hội
+func buy_spirit_stones(count: int) -> bool:
+	var cost := SPIRIT_STONE_PRICE * count
+	if count <= 0 or gold < cost:
+		return false
+	add_currency(-cost, count)
+	return true
+
 func get_realm_display_name() -> String:
 	var realms: Array = DataManager.realms_cfg.get("realms", [])
 	if realms.is_empty():
