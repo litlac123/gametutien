@@ -52,6 +52,9 @@ var _power_lbl: Label
 var _gold_lbl: Label
 var _stone_lbl: Label
 var _unspent_btn: Button
+var _nav_btns: Dictionary = {}   # tab_id -> Button ở góc phải dưới
+var _nav_labels: Dictionary = {} # tab_id -> chữ gốc của nút
+var _badge_t: float = 0.0
 var _hp_bar: ProgressBar
 var _hp_lbl: Label
 var _mp_bar: ProgressBar
@@ -137,6 +140,7 @@ func _connect_event_bus() -> void:
 	EventBus.npc_interacted.connect(_on_npc_interacted)
 
 func _process(delta: float) -> void:
+	_pulse_nav_badges(delta)
 	if _banner_timer > 0.0:
 		_banner_timer -= delta
 		if _banner_timer <= 0.4:
@@ -966,6 +970,8 @@ func _build_hud() -> void:
 			_toggle_tab(tid)
 		)
 		nav_grid.add_child(nb)
+		_nav_btns[tid] = nb
+		_nav_labels[tid] = str(nd[1])
 
 # ==============================================================================
 # 3. CẬP NHẬT DỮ LIỆU HUD THEO TÍN HIỆU EVENTBUS
@@ -991,6 +997,7 @@ func _on_player_stats_changed() -> void:
 	_unspent_btn.visible = unspent > 0
 	if unspent > 0:
 		_unspent_btn.text = "+%d Điểm!" % unspent
+	refresh_nav_badges()
 	if _modal_backdrop.visible and _current_tab in ["char", "cultivation"]:
 		_render_current_tab()
 
@@ -1028,6 +1035,7 @@ func _on_inventory_or_equip_changed() -> void:
 func _on_skills_changed() -> void:
 	_refresh_skill_bar()
 	_on_player_stats_changed()
+	refresh_nav_badges()
 	if _modal_backdrop.visible and _current_tab == "skills":
 		_render_current_tab()
 
@@ -1036,8 +1044,41 @@ func _on_cultivation_changed() -> void:
 	if _modal_backdrop.visible and _current_tab == "cultivation":
 		_render_current_tab()
 
+## Chấm đỏ nhắc việc trên các nút menu: còn điểm tiềm năng, điểm kỹ năng dùng được, nhiệm vụ chờ nhận thưởng.
+func get_pending_reminders() -> Dictionary:
+	var can_skill := PlayerManager.skill_points > 0 and PlayerManager.has_upgradable_skill()
+	var claimable := 0
+	for qid in QuestManager.active_quests.keys():
+		if bool(QuestManager.active_quests[qid].get("completed", false)):
+			claimable += 1
+	return { "char": PlayerManager.stat_points > 0, "skills": can_skill, "quests": claimable > 0 }
+
+func refresh_nav_badges() -> void:
+	if _nav_btns.is_empty():
+		return
+	var rem := get_pending_reminders()
+	for tid in _nav_btns.keys():
+		var b: Button = _nav_btns[tid]
+		var on := bool(rem.get(tid, false))
+		b.text = ("🔴 " if on else "") + str(_nav_labels[tid])
+		b.set_meta("badge_on", on)
+		if not on:
+			b.modulate = Color.WHITE
+
+func _pulse_nav_badges(delta: float) -> void:
+	# Nút có việc chờ nhấp nháy nhẹ cho người chơi để ý
+	_badge_t += delta
+	var pulse := 0.78 + 0.22 * sin(_badge_t * 5.0)
+	for tid in _nav_btns.keys():
+		var b: Button = _nav_btns[tid]
+		if bool(b.get_meta("badge_on", false)):
+			b.modulate = Color(1.0, pulse, pulse)
+	if _unspent_btn != null and _unspent_btn.visible:
+		_unspent_btn.modulate = Color(1.0, 1.0, pulse)
+
 func _on_quests_changed() -> void:
 	_refresh_quest_tracker()
+	refresh_nav_badges()
 	if _modal_backdrop.visible and _current_tab == "quests":
 		_render_current_tab()
 
@@ -2446,6 +2487,36 @@ func _render_tab_shop() -> void:
 					show_toast("Đã mua %s x%d!" % [str(idef.get("name", "")), q_cap], Color(0.55, 1.0, 0.82))
 			)
 			hb.add_child(bbtn)
+
+	# 1b. Đổi Vàng lấy Linh Thạch (Linh Thạch dùng để đột phá cảnh giới)
+	var ss_card := PanelContainer.new()
+	ss_card.add_theme_stylebox_override("panel", UIThemeHelper.make_panel(Color(0.06, 0.12, 0.16, 0.95)))
+	_modal_content_vbox.add_child(ss_card)
+	var ss_hb := HBoxContainer.new()
+	ss_hb.add_theme_constant_override("separation", 12)
+	ss_card.add_child(ss_hb)
+	var ss_lbl := Label.new()
+	ss_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ss_lbl.text = "💠 Đổi Vàng lấy Linh Thạch (Đang có: %d) — Linh Thạch dùng để Đột Phá Cảnh Giới. Giá: %d Vàng / 1 viên" % [PlayerManager.spirit_stones, PlayerManager.SPIRIT_STONE_PRICE]
+	ss_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	ss_lbl.add_theme_font_size_override("font_size", 12)
+	ss_lbl.add_theme_color_override("font_color", Color(0.37, 0.96, 0.88))
+	ss_hb.add_child(ss_lbl)
+	for ss_qty in [10, 50]:
+		var ss_cost: int = PlayerManager.SPIRIT_STONE_PRICE * int(ss_qty)
+		var ss_btn := Button.new()
+		ss_btn.text = "Đổi x%d (💰%d)" % [ss_qty, ss_cost]
+		ss_btn.disabled = PlayerManager.gold < ss_cost
+		ss_btn.add_theme_font_size_override("font_size", 11)
+		UIThemeHelper.style_button(ss_btn)
+		var ss_q: int = int(ss_qty)
+		ss_btn.pressed.connect(func() -> void:
+			if PlayerManager.buy_spirit_stones(ss_q):
+				AudioManager.play_sfx("coin")
+				show_toast("Đã đổi được %d Linh Thạch!" % ss_q, Color(0.37, 0.96, 0.88))
+				_render_current_tab()
+		)
+		ss_hb.add_child(ss_btn)
 
 	# 2. Ngọc Khảm Cấp 1
 	var g_hdr := Label.new()
