@@ -102,6 +102,8 @@ func load_map(new_map_id: String) -> void:
 		_populate_village_architecture_and_npcs()
 	elif theme == "forest":
 		_populate_bamboo_forest()
+	elif theme == "island":
+		_populate_spirit_island()
 	else:
 		_populate_crystal_cave()
 
@@ -319,6 +321,8 @@ func _process(delta: float) -> void:
 		if cur_m < max_m:
 			for _k in range(mini(3, max_m - cur_m)):
 				_spawn_one_monster()
+		elif bool(map_data.get("zone_by_level", false)):
+			_recycle_far_monster()
 
 	if _boss_node == null or not is_instance_valid(_boss_node):
 		var bid := str(map_data.get("boss_id", ""))
@@ -417,6 +421,17 @@ func _setup_seamless_terrain(theme: String) -> void:
 		_terrain_mat.set_shader_parameter("layer3_is_water", true)
 		_terrain_mat.set_shader_parameter("layer2_glows", false)
 		_terrain_mat.set_shader_parameter("ambient_dapple", 0.10)
+	elif theme == "island":
+		_terrain_mat.set_shader_parameter("tex_base", DataManager.get_texture("res://assets/maps/seamless/grass_meadow.png"))
+		_terrain_mat.set_shader_parameter("tex_layer1", DataManager.get_texture("res://assets/maps/seamless/dirt_road.png"))
+		_terrain_mat.set_shader_parameter("tex_layer2", DataManager.get_texture("res://assets/maps/seamless/stone_courtyard.png"))
+		_terrain_mat.set_shader_parameter("tex_layer3", DataManager.get_texture("res://assets/maps/seamless/water_stream.png"))
+		_terrain_mat.set_shader_parameter("splat_map", _build_island_splat())
+		_terrain_mat.set_shader_parameter("tile_scale", 340.0)
+		_terrain_mat.set_shader_parameter("layer2_iso_paved", true)
+		_terrain_mat.set_shader_parameter("layer3_is_water", true)
+		_terrain_mat.set_shader_parameter("layer2_glows", false)
+		_terrain_mat.set_shader_parameter("ambient_dapple", 0.09)
 	else:
 		_terrain_mat.set_shader_parameter("tex_base", DataManager.get_texture("res://assets/maps/seamless/cave_slate.png"))
 		_terrain_mat.set_shader_parameter("tex_layer1", DataManager.get_texture("res://assets/maps/seamless/moss_stone.png"))
@@ -659,6 +674,139 @@ func _populate_crystal_cave() -> void:
 		var rad := 34.0 if tpath.ends_with("wall.png") else 20.0
 		_add_obstacle_circle(p + Vector2(0.0, -10.0), rad)
 
+# ==============================================================================
+# ĐẢO LINH THÚ: hòn đảo giữa biển, 20 loài linh thú, càng ra xa bờ thú càng mạnh
+# ==============================================================================
+var _island_splat_tex: ImageTexture = null
+
+func island_radius_at(angle: float) -> float:
+	return 1330.0 + 110.0 * sin(3.0 * angle + 0.6) + 60.0 * sin(5.0 * angle + 1.9)
+
+func island_shore_dist(pos: Vector2) -> float:
+	## > 0: còn trong đảo (cách bờ bao nhiêu), < 0: dưới nước
+	var rel := pos - safe_center
+	return island_radius_at(rel.angle()) - rel.length()
+
+func _build_island_splat() -> ImageTexture:
+	if _island_splat_tex != null:
+		return _island_splat_tex
+	var n := 256
+	var img := Image.create(n, n, false, Image.FORMAT_RGBA8)
+	var ws := float(world_size)
+	for py in range(n):
+		for px in range(n):
+			var wp := Vector2((float(px) + 0.5) / float(n) * ws, (float(py) + 0.5) / float(n) * ws)
+			var sd := island_shore_dist(wp)
+			var dc := wp.distance_to(safe_center)
+			var water := clampf(0.5 - sd / 110.0, 0.0, 1.0)
+			var sand := clampf(1.0 - (sd - 40.0) / 150.0, 0.0, 1.0)
+			# 4 lối mòn đất từ quảng trường ra biển
+			var a := fmod((wp - safe_center).angle() + TAU, PI * 0.5)
+			var path_w := absf(a - PI * 0.25) * dc
+			if dc > 200.0 and path_w < 34.0:
+				sand = maxf(sand, 0.85)
+			var plaza := clampf(1.0 - (dc - 190.0) / 40.0, 0.0, 1.0)
+			img.set_pixel(px, py, Color(sand, plaza, water, 1.0))
+	_island_splat_tex = ImageTexture.create_from_image(img)
+	return _island_splat_tex
+
+func _populate_spirit_island() -> void:
+	var cx := safe_center.x
+	var cy := safe_center.y
+	# Biển quanh đảo: đánh dấu A* không đi được + vật cản thật dọc bờ biển
+	for gy in range(_grid_dim):
+		for gx in range(_grid_dim):
+			var c := Vector2i(gx, gy)
+			if island_shore_dist(_cell_to_world(c)) < 40.0:
+				_astar.set_point_solid(c, true)
+	var steps := 170
+	for i in range(steps):
+		var ang := TAU * float(i) / float(steps)
+		var r := island_radius_at(ang) + 30.0
+		var sb := StaticBody2D.new()
+		sb.collision_layer = 2
+		sb.collision_mask = 0
+		sb.position = safe_center + Vector2.from_angle(ang) * (r + 20.0)
+		var cs := CollisionShape2D.new()
+		var sh := CircleShape2D.new()
+		sh.radius = 48.0
+		cs.shape = sh
+		sb.add_child(cs)
+		_obstacles_root.add_child(sb)
+
+	_add_prop(Vector2(cx, cy + 250.0), "res://assets/maps/village/portal.png", 155.0, {
+		"flat": true, "title": "🌀 Trận Pháp Rời Đảo", "color": "#4ff0b8", "action": "open_map"
+	})
+	_add_prop(Vector2(cx + 165.0, cy + 20.0), "res://assets/characters/npcs/healer.png", 90.0, {
+		"is_npc": true, "npc_id": "beast_tamer", "title": "Linh Thú Sư", "color": "#ffd76a", "action": "npc_dialogue",
+		"tint": Color(1.0, 0.95, 0.78),
+		"greeting": "Đảo này có 20 loài linh thú. Hạ chúng đôi khi sẽ gặp linh thú trưởng thành hoặc linh thú con: bấm vào để thu phục. Con non nuôi lâu nhưng tư chất cao hơn!",
+		"service": "open_pets", "service_label": "🐾 Mở Chuồng Linh Thú"
+	})
+	_add_prop(Vector2(cx - 170.0, cy + 40.0), "res://assets/maps/cave/campfire.png", 96.0, {
+		"title": "🔥 Lửa Trại Hồi Phục", "color": "#ff9a3c", "action": "campfire_heal"
+	})
+	_add_obstacle_circle(Vector2(cx - 170.0, cy + 34.0), 18.0, 6.0)
+	for lp in [Vector2(cx - 120.0, cy - 170.0), Vector2(cx + 120.0, cy - 170.0)]:
+		_add_prop(lp, "res://assets/maps/village/lantern.png", 120.0)
+		_add_obstacle_circle(lp + Vector2(0.0, -6.0), 14.0)
+
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 202604
+	var pool := [
+		"res://assets/maps/village/peach_tree.png",
+		"res://assets/maps/village/pine_tree.png",
+		"res://assets/maps/forest/ancient_tree.png",
+		"res://assets/maps/forest/bamboo.png",
+		"res://assets/maps/forest/moss_rock.png",
+		"res://assets/maps/forest/fern_bush.png",
+		"res://assets/maps/forest/spirit_herb.png"
+	]
+	for _i in range(110):
+		var p := Vector2(rng.randf_range(150.0, float(world_size) - 150.0), rng.randf_range(160.0, float(world_size) - 150.0))
+		if p.distance_to(safe_center) < 330.0 or island_shore_dist(p) < 150.0:
+			continue
+		var a := fmod((p - safe_center).angle() + TAU, PI * 0.5)
+		if absf(a - PI * 0.25) * p.distance_to(safe_center) < 70.0:
+			continue
+		var tpath: String = pool[rng.randi() % pool.size()]
+		var passable := tpath.ends_with("herb.png") or tpath.ends_with("bush.png")
+		var is_rock := tpath.ends_with("rock.png")
+		var dh := 64.0 if passable else (90.0 if is_rock else rng.randf_range(180.0, 225.0))
+		_add_prop(p, tpath, dh)
+		if not passable:
+			_add_obstacle_circle(p + Vector2(0.0, -10.0), 24.0 if is_rock else 18.0)
+
+## Đảo Linh Thú: đủ quái rồi thì cho 1 con đứng yên ở xa (ngoài màn hình) biến mất để quái mới sinh ra,
+## tránh việc thú mạnh ở vùng ngoài dồn kín số lượng trong khi người chơi đang luyện ở vùng trong.
+func _recycle_far_monster() -> void:
+	if player == null:
+		return
+	for e in entities_root.get_children():
+		if e == null or not e.is_in_group("enemies") or bool(e.get("is_boss")) or bool(e.get("is_dead")):
+			continue
+		if int(e.get("state")) > 1: # chỉ IDLE / PATROL
+			continue
+		if (e as Node2D).global_position.distance_to(player.global_position) > 1300.0:
+			e.remove_from_group("enemies")
+			e.queue_free()
+			return
+
+## Đảo Linh Thú: chọn loài theo khoảng cách tới quảng trường (gần = yếu, gần bờ = mạnh)
+func _pick_island_species(mlist: Array, pos: Vector2) -> String:
+	var dc := pos.distance_to(safe_center)
+	var shore := island_radius_at((pos - safe_center).angle())
+	var t := pow(clampf((dc - 470.0) / maxf(1.0, shore - 620.0), 0.0, 1.0), 1.3)
+	var target_lv := 8.0 + t * 20.0
+	var cands: Array = []
+	for mid in mlist:
+		var lv := float(DataManager.get_pet_species(str(mid)).get("level", 10))
+		if absf(lv - target_lv) <= 4.0:
+			cands.append(mid)
+	if cands.is_empty():
+		cands = mlist
+	return str(cands[randi() % cands.size()])
+
 func _spawn_one_monster() -> void:
 	var mlist: Array = map_data.get("monsters", [])
 	if mlist.is_empty():
@@ -679,6 +827,8 @@ func _spawn_one_monster() -> void:
 		return
 
 	var mon_id := str(mlist[randi() % mlist.size()])
+	if bool(map_data.get("zone_by_level", false)):
+		mon_id = _pick_island_species(mlist, pos)
 	if map_id == "tan_thu_thon" and mon_id == "wolf" and pos.distance_to(safe_center) < 1150.0:
 		mon_id = str(["rabbit", "chicken", "hedgehog", "boar", "deer"][randi() % 5])
 

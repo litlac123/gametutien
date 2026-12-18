@@ -11,6 +11,7 @@ var bosses_cfg: Dictionary = {}
 var maps_cfg: Dictionary = {}
 var quests_cfg: Dictionary = {}
 var drop_tables_cfg: Dictionary = {}
+var pets_cfg: Dictionary = {}
 
 var _tex_cache: Dictionary = {}
 
@@ -28,6 +29,7 @@ func load_all_data() -> void:
 	maps_cfg = _read_json("res://data/maps/maps.json")
 	quests_cfg = _read_json("res://data/quests/quests.json")
 	drop_tables_cfg = _read_json("res://data/drop_tables/drop_tables.json")
+	pets_cfg = _read_json("res://data/pets/pets.json")
 
 func _read_json(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
@@ -71,7 +73,38 @@ func get_skill_data(skill_id: String) -> Dictionary:
 	return skills_cfg.get("skills", {}).get(skill_id, {})
 
 func get_monster_data(mon_id: String) -> Dictionary:
-	return monsters_cfg.get("monsters", {}).get(mon_id, {})
+	var mons: Dictionary = monsters_cfg.get("monsters", {})
+	if mons.has(mon_id):
+		return mons[mon_id]
+	if pets_cfg.get("species", {}).has(mon_id):
+		return get_spirit_beast_monster_data(mon_id)
+	return {}
+
+func get_pet_species(species_id: String) -> Dictionary:
+	return pets_cfg.get("species", {}).get(species_id, {})
+
+## Chỉ số quái của Linh Thú (Đảo Linh Thú) tính từ cấp + hệ số trong data/pets/pets.json
+func get_spirit_beast_monster_data(species_id: String) -> Dictionary:
+	var sp := get_pet_species(species_id)
+	if sp.is_empty():
+		return {}
+	var lv := int(sp.get("level", 10))
+	var ranged := not str(sp.get("ranged_color", "")).is_empty()
+	var d := {
+		"id": species_id, "name": str(sp.get("name", species_id)), "sprite": str(sp.get("sprite", "")),
+		"tint": str(sp.get("tint", "#ffffff")), "draw_height": float(sp.get("draw_height", 60.0)),
+		"level": lv,
+		"hp": int(round((40.0 * lv + 40.0) * float(sp.get("hp_m", 1.0)))),
+		"atk": int(round((4.0 * lv + 6.0) * float(sp.get("atk_m", 1.0)))),
+		"def": int(round(1.1 * lv + 2.0)),
+		"exp": int(11 * lv + 12),
+		"detect_range": 270.0, "attack_range": 230.0 if ranged else 52.0,
+		"move_speed": 125.0, "attack_cd": 1.4,
+		"drop_table": "spirit_island", "pet_species": species_id
+	}
+	if ranged:
+		d["ranged_color"] = str(sp.get("ranged_color", ""))
+	return d
 
 func get_boss_data(boss_id: String) -> Dictionary:
 	return bosses_cfg.get("bosses", {}).get(boss_id, {})

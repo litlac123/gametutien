@@ -1,5 +1,17 @@
 {
   "tables": {
+    "spirit_island": {
+      "gold": [14, 36],
+      "spirit_stones_chance": 0.36,
+      "spirit_stones": [1, 4],
+      "equip_chance": 0.18,
+      "gem_chance": 0.06,
+      "items": [
+        { "id": "spirit_herb", "chance": 0.30, "min": 1, "max": 1 },
+        { "id": "hp_potion_s", "chance": 0.14, "min": 1, "max": 1 },
+        { "id": "enh_stone",   "chance": 0.16, "min": 1, "max": 1 }
+      ]
+    },
     "newbie_wildlife": {
       "gold": [3, 6],
       "spirit_stones_chance": 0.18,

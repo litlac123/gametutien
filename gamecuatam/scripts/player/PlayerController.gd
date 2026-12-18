@@ -358,8 +358,17 @@ func _process_auto_combat(move_spd: float, atk_range: float) -> bool:
 	if PlayerManager.mp < float(PlayerManager.stats["max_mp"]) * 0.25:
 		InventoryManager.use_potion(false)
 
+	# Auto: thấy linh thú vừa xuất hiện (Đảo Linh Thú) thì chạy tới thu phục
+	if not PetManager.is_full():
+		var cap := PetManager.find_nearest_capturable(global_position, 900.0)
+		if cap != null:
+			target_enemy = null
+			pending_interactable = cap
+			_compute_path_to(cap.global_position)
+			return _follow_current_path(move_spd)
+
 	if target_enemy == null or not is_instance_valid(target_enemy) or bool(target_enemy.get("is_dead")):
-		target_enemy = _find_nearest_enemy(1600.0)
+		target_enemy = _find_auto_target(1600.0)
 	if target_enemy == null:
 		velocity = Vector2.ZERO
 		return false
@@ -517,6 +526,24 @@ func _spawn_arrow(pos: Vector2, dir: Vector2, spd: float, mult: float, pierce: i
 	proj.global_position = pos
 	GameManager.world_node.add_child(proj)
 	proj.call("setup_player_arrow", dir, spd, mult, pierce, crit_flag, col, knock, big)
+
+## Auto: trên bản đồ chia vùng theo cấp (Đảo Linh Thú) ưu tiên quái không quá Cấp người chơi + 3
+func _find_auto_target(max_dist: float) -> Node2D:
+	var mdata := DataManager.get_map_data(GameManager.current_map_id)
+	if not bool(mdata.get("zone_by_level", false)):
+		return _find_nearest_enemy(max_dist)
+	var best: Node2D = null
+	var bd := max_dist
+	for e in get_tree().get_nodes_in_group("enemies"):
+		if e == null or not is_instance_valid(e) or bool(e.get("is_dead")):
+			continue
+		if int(e.get("enemy_level")) > PlayerManager.level + 3 and e.get("state") != 4:
+			continue
+		var d := global_position.distance_to((e as Node2D).global_position)
+		if d < bd:
+			bd = d
+			best = e
+	return best if best != null else _find_nearest_enemy(max_dist)
 
 func _find_nearest_enemy(max_dist: float) -> Node2D:
 	var best: Node2D = null

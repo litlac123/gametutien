@@ -46,6 +46,21 @@
       "desc": "Lòng núi ngầm rực sáng tinh thể linh thạch xanh tím, cất giấu Rương Kho Báu cổ đại và được Băng Giao Ma Tướng canh giữ."
     },
     {
+      "id": "dao_linh_thu",
+      "name": "Đảo Linh Thú",
+      "level_range": "8 – 30",
+      "min_level": 8,
+      "playable_mvp": true,
+      "theme": "island",
+      "world_size": 3400,
+      "safe_radius": 300.0,
+      "zone_by_level": true,
+      "monsters": ["lt_ngoc_tho", "lt_kim_ke", "lt_thiet_vi", "lt_hoa_tru", "lt_bach_loc", "lt_phong_lang", "lt_luc_chu", "lt_huyet_lang", "lt_thanh_xa", "lt_bang_chu", "lt_u_duc", "lt_thach_linh", "lt_kim_giao", "lt_hoa_ho_au", "lt_ngan_duc", "lt_that_sac", "lt_tu_tinh", "lt_moc_linh", "lt_cuu_vi", "lt_bang_long"],
+      "max_monsters": 30,
+      "boss_id": "",
+      "desc": "Hòn đảo giữa biển linh khí, nơi 20 loài linh thú sinh sống. Càng ra xa bờ thú càng mạnh. Hạ linh thú có thể gặp linh thú trưởng thành hoặc linh thú con, bấm vào để thu phục về nuôi (P)."
+    },
+    {
       "id": "ma_vuc",
       "name": "Ma Vực Hắc Ám",
       "level_range": "35 – 50",
