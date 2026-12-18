@@ -52,6 +52,9 @@ var _power_lbl: Label
 var _gold_lbl: Label
 var _stone_lbl: Label
 var _unspent_btn: Button
+var _nav_btns: Dictionary = {}   # tab_id -> Button ở góc phải dưới
+var _nav_labels: Dictionary = {} # tab_id -> chữ gốc của nút
+var _badge_t: float = 0.0
 var _hp_bar: ProgressBar
 var _hp_lbl: Label
 var _mp_bar: ProgressBar
@@ -136,6 +139,7 @@ func _connect_event_bus() -> void:
 	EventBus.npc_interacted.connect(_on_npc_interacted)
 
 func _process(delta: float) -> void:
+	_pulse_nav_badges(delta)
 	if _banner_timer > 0.0:
 		_banner_timer -= delta
 		if _banner_timer <= 0.4:
@@ -951,6 +955,8 @@ func _build_hud() -> void:
 			_toggle_tab(tid)
 		)
 		nav_grid.add_child(nb)
+		_nav_btns[tid] = nb
+		_nav_labels[tid] = str(nd[1])
 
 # ==============================================================================
 # 3. CẬP NHẬT DỮ LIỆU HUD THEO TÍN HIỆU EVENTBUS
@@ -976,6 +982,7 @@ func _on_player_stats_changed() -> void:
 	_unspent_btn.visible = unspent > 0
 	if unspent > 0:
 		_unspent_btn.text = "+%d Điểm!" % unspent
+	refresh_nav_badges()
 	if _modal_backdrop.visible and _current_tab in ["char", "cultivation"]:
 		_render_current_tab()
 
@@ -1013,6 +1020,7 @@ func _on_inventory_or_equip_changed() -> void:
 func _on_skills_changed() -> void:
 	_refresh_skill_bar()
 	_on_player_stats_changed()
+	refresh_nav_badges()
 	if _modal_backdrop.visible and _current_tab == "skills":
 		_render_current_tab()
 
@@ -1021,8 +1029,41 @@ func _on_cultivation_changed() -> void:
 	if _modal_backdrop.visible and _current_tab == "cultivation":
 		_render_current_tab()
 
+## Chấm đỏ nhắc việc trên các nút menu: còn điểm tiềm năng, điểm kỹ năng dùng được, nhiệm vụ chờ nhận thưởng.
+func get_pending_reminders() -> Dictionary:
+	var can_skill := PlayerManager.skill_points > 0 and PlayerManager.has_upgradable_skill()
+	var claimable := 0
+	for qid in QuestManager.active_quests.keys():
+		if bool(QuestManager.active_quests[qid].get("completed", false)):
+			claimable += 1
+	return { "char": PlayerManager.stat_points > 0, "skills": can_skill, "quests": claimable > 0 }
+
+func refresh_nav_badges() -> void:
+	if _nav_btns.is_empty():
+		return
+	var rem := get_pending_reminders()
+	for tid in _nav_btns.keys():
+		var b: Button = _nav_btns[tid]
+		var on := bool(rem.get(tid, false))
+		b.text = ("🔴 " if on else "") + str(_nav_labels[tid])
+		b.set_meta("badge_on", on)
+		if not on:
+			b.modulate = Color.WHITE
+
+func _pulse_nav_badges(delta: float) -> void:
+	# Nút có việc chờ nhấp nháy nhẹ cho người chơi để ý
+	_badge_t += delta
+	var pulse := 0.78 + 0.22 * sin(_badge_t * 5.0)
+	for tid in _nav_btns.keys():
+		var b: Button = _nav_btns[tid]
+		if bool(b.get_meta("badge_on", false)):
+			b.modulate = Color(1.0, pulse, pulse)
+	if _unspent_btn != null and _unspent_btn.visible:
+		_unspent_btn.modulate = Color(1.0, 1.0, pulse)
+
 func _on_quests_changed() -> void:
 	_refresh_quest_tracker()
+	refresh_nav_badges()
 	if _modal_backdrop.visible and _current_tab == "quests":
 		_render_current_tab()
 

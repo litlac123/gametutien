@@ -8,6 +8,10 @@ var world_node: Node = null
 var player_node: Node2D = null
 
 var _autosave_timer: float = 0.0
+var _auto_upkeep_t: float = 0.0
+
+func _ready() -> void:
+	EventBus.player_leveled_up.connect(_on_player_leveled_up)
 
 func _process(delta: float) -> void:
 	if not is_in_game:
@@ -17,6 +21,31 @@ func _process(delta: float) -> void:
 	if _autosave_timer >= 25.0:
 		_autosave_timer = 0.0
 		SaveManager.save_current_game()
+	if auto_combat:
+		_auto_upkeep_t += delta
+		if _auto_upkeep_t >= 1.0:
+			_auto_upkeep_t = 0.0
+			run_auto_upkeep()
+
+## Khi bật Auto: tự cộng điểm kỹ năng, điểm tiềm năng và nhận thưởng nhiệm vụ đã xong.
+func run_auto_upkeep() -> void:
+	var sk := PlayerManager.auto_spend_skill_points()
+	if sk > 0:
+		EventBus.combat_log_added.emit("[color=#ffd866]Auto: đã cộng %d điểm kỹ năng[/color]" % sk)
+	var st := PlayerManager.auto_allocate_stats()
+	if st > 0:
+		EventBus.combat_log_added.emit("[color=#ffd866]Auto: đã cộng %d điểm tiềm năng[/color]" % st)
+	for qid in QuestManager.active_quests.keys():
+		if bool(QuestManager.active_quests[qid].get("completed", false)):
+			var qname := str(QuestManager.get_quest_def(qid).get("name", qid))
+			if QuestManager.claim_quest_reward(qid):
+				EventBus.combat_log_added.emit("[color=#ffd866]Auto: đã nhận thưởng nhiệm vụ %s[/color]" % qname)
+
+## Lên cấp mở kỹ năng mới: báo to giữa màn hình để người chơi biết bấm K
+func _on_player_leveled_up(new_level: int) -> void:
+	for sk in DataManager.skills_cfg.get("skills", {}).values():
+		if int(sk.get("unlock_level", 1)) == new_level:
+			EventBus.banner_requested.emit("MỞ KHÓA KỸ NĂNG MỚI!", "%s — bấm K để học (Auto sẽ tự học)" % str(sk.get("name", "")), Color(1.0, 0.85, 0.35))
 
 func start_new_game(slot: int, hero_name: String, cls_id: String) -> void:
 	SaveManager.current_slot = slot
